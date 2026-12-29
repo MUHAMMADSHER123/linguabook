@@ -403,6 +403,12 @@ p { margin: 6px 0; }
 .tutor-form { display:grid; gap:8px; }
 .tutor-form textarea { resize:vertical; min-height:68px; padding:12px 14px; }
 .tutor-status { font-size:12px; }
+.tutor-controls { display:flex; gap:8px; flex-wrap:wrap; }
+.tutor-controls button { flex:1 1 150px; min-height:48px; }
+.tutor-mic { border:1px solid var(--green); border-radius:14px; background:var(--surface); color:var(--green); font-weight:700; padding:0 14px; }
+.tutor-mic:disabled { opacity:.6; }
+.voice-read-btn { display:block; margin-top:10px; min-height:40px; padding:0 14px; border:1px solid var(--green); border-radius:999px; background:var(--surface); color:var(--green); font-weight:700; }
+.voice-read-btn:focus-visible, .tutor-mic:focus-visible { outline:3px solid var(--green-light); outline-offset:2px; }
 
 /* ---------- Yangi dars bo'limlari ---------- */
 .clean-list { margin: 8px 0 8px 20px; padding: 0; line-height: 1.7; }
