@@ -1,0 +1,533 @@
+[
+  {
+    "id": "a1-1",
+    "level": "A1",
+    "field": "all",
+    "title_uz": "Salomlashish va tanishish",
+    "title_en": "Greetings and introductions",
+    "description": "Ismingizni, yashash joyingizni ayting.",
+    "duration": 10
+  },
+  {
+    "id": "a1-2",
+    "level": "A1",
+    "field": "all",
+    "title_uz": "Raqamlar va vaqt",
+    "title_en": "Numbers and time",
+    "description": "Narx, soat va kunlarni so'rang.",
+    "duration": 10
+  },
+  {
+    "id": "a1-3",
+    "level": "A1",
+    "field": "all",
+    "title_uz": "Oilam va uyim",
+    "title_en": "My family and home",
+    "description": "Oila a'zolari haqida gapiring.",
+    "duration": 12
+  },
+  {
+    "id": "a1-4",
+    "level": "A1",
+    "field": "travel",
+    "title_uz": "Aeroportda suhbat",
+    "title_en": "At the airport",
+    "description": "Ro'yxatdan o'tish va savollar.",
+    "duration": 12
+  },
+  {
+    "id": "a1-5",
+    "level": "A1",
+    "field": "daily-life",
+    "title_uz": "Har kuni va odatlar",
+    "title_en": "Everyday routines",
+    "description": "Present Simple: uyg'onish, ish, ovqat.",
+    "duration": 12
+  },
+  {
+    "id": "a1-6",
+    "level": "A1",
+    "field": "daily-life",
+    "title_uz": "Hozir nima qilyapman",
+    "title_en": "What I am doing now",
+    "description": "Present Continuous va hozirgi harakatlar.",
+    "duration": 12
+  },
+  {
+    "id": "a2-1",
+    "level": "A2",
+    "field": "daily-life",
+    "title_uz": "Bozor va do'konda",
+    "title_en": "At the market and shop",
+    "description": "Narx so'rash, tanlash, to'lash.",
+    "duration": 12
+  },
+  {
+    "id": "a2-2",
+    "level": "A2",
+    "field": "daily-life",
+    "title_uz": "Kecha va ertaga",
+    "title_en": "Yesterday and tomorrow",
+    "description": "O'tgan va kelajak haqida gapirish.",
+    "duration": 14
+  },
+  {
+    "id": "a2-3",
+    "level": "A2",
+    "field": "travel",
+    "title_uz": "Shaharda yo'l so'rash",
+    "title_en": "Asking for directions",
+    "description": "Chapga, o'ngga, to'g'riga boring.",
+    "duration": 12
+  },
+  {
+    "id": "a2-4",
+    "level": "A2",
+    "field": "daily-life",
+    "title_uz": "Rejalar va kelajak",
+    "title_en": "Plans and future",
+    "description": "Going to va will bilan rejalar.",
+    "duration": 14
+  },
+  {
+    "id": "a2-5",
+    "level": "A2",
+    "field": "daily-life",
+    "title_uz": "Qiyoslash va sifatlar",
+    "title_en": "Comparatives and adjectives",
+    "description": "Kattaroq, yaxshiroq, eng yaxshi.",
+    "duration": 13
+  },
+  {
+    "id": "b1-1",
+    "level": "B1",
+    "field": "it",
+    "title_uz": "Intervyuda o'zim haqida",
+    "title_en": "Talking about myself in an interview",
+    "description": "Tajriba va ko'nikmalarni ayting.",
+    "duration": 15
+  },
+  {
+    "id": "b1-2",
+    "level": "B1",
+    "field": "business",
+    "title_uz": "Uchrashuvda fikr bildirish",
+    "title_en": "Giving opinions in a meeting",
+    "description": "I agree, in my opinion kabi iboralar.",
+    "duration": 15
+  },
+  {
+    "id": "b1-3",
+    "level": "B1",
+    "field": "travel",
+    "title_uz": "Mehmonxonada muammo hal qilish",
+    "title_en": "Solving a problem at the hotel",
+    "description": "Xonani almashtirish, shikoyat qilish.",
+    "duration": 14
+  },
+  {
+    "id": "b1-4",
+    "level": "B1",
+    "field": "daily-life",
+    "title_uz": "Tajriba haqida hikoya",
+    "title_en": "Telling about past experiences",
+    "description": "Present Perfect: allaqachon, hech qachon.",
+    "duration": 16
+  },
+  {
+    "id": "b1-5",
+    "level": "B1",
+    "field": "business",
+    "title_uz": "Rasmiy xat va email",
+    "title_en": "Formal letters and emails",
+    "description": "Sarlavha, murojaat, xulosa.",
+    "duration": 15
+  },
+  {
+    "id": "b2-1",
+    "level": "B2",
+    "field": "it",
+    "title_uz": "Texnik muammoni tushuntirish",
+    "title_en": "Explaining a technical problem",
+    "description": "Sabab, ta'sir va yechimni bayon qiling.",
+    "duration": 16
+  },
+  {
+    "id": "b2-2",
+    "level": "B2",
+    "field": "ielts",
+    "title_uz": "Fikrni dalillash",
+    "title_en": "Supporting an opinion",
+    "description": "IELTS Writing Task 2 uchun tuzilma.",
+    "duration": 18
+  },
+  {
+    "id": "b2-3",
+    "level": "B2",
+    "field": "ielts",
+    "title_uz": "Shart va taxminlar",
+    "title_en": "Conditionals and hypotheses",
+    "description": "Agar ... bo'lganda edi qanday bo'lardi.",
+    "duration": 17
+  },
+  {
+    "id": "b2-4",
+    "level": "B2",
+    "field": "business",
+    "title_uz": "Taqdimot va muzokara",
+    "title_en": "Presentations and negotiation",
+    "description": "Ishonch bilan taqdimot qiling.",
+    "duration": 16
+  },
+  {
+    "id": "c1-1",
+    "level": "C1",
+    "field": "business",
+    "title_uz": "Muzokarada nozik masalalar",
+    "title_en": "Handling delicate points in negotiation",
+    "description": "Diplomatik, aniq va ishonchli nutq.",
+    "duration": 18
+  },
+  {
+    "id": "c1-2",
+    "level": "C1",
+    "field": "ielts",
+    "title_uz": "Akademik yozuv va uslub",
+    "title_en": "Academic writing and style",
+    "description": "Murakkab jumlalar, rasmiy ohang.",
+    "duration": 20
+  },
+  {
+    "id": "c1-3",
+    "level": "C1",
+    "field": "daily-life",
+    "title_uz": "Iboralar va madaniy farqlar",
+    "title_en": "Idioms and cultural nuance",
+    "description": "Idiomalar, kinoya va rasmiy/norasmiy nutq.",
+    "duration": 18
+  },
+  {
+    "id": "a1-g1",
+    "level": "A1",
+    "field": "all",
+    "title_uz": "Ot va artikllar: a/an/the",
+    "title_en": "Ot va artikllar: a/an/the",
+    "description": "Singular/plural, sanaladigan otlar va a/an/the",
+    "duration": 16
+  },
+  {
+    "id": "a1-g2",
+    "level": "A1",
+    "field": "all",
+    "title_uz": "Olmoshlar va egalik",
+    "title_en": "Olmoshlar va egalik",
+    "description": "Subject/object pronouns, my/your, this/that",
+    "duration": 16
+  },
+  {
+    "id": "a1-g3",
+    "level": "A1",
+    "field": "all",
+    "title_uz": "Savollar va inkor",
+    "title_en": "Savollar va inkor",
+    "description": "Be/do bilan savol, inkor va qisqa javob",
+    "duration": 16
+  },
+  {
+    "id": "a1-g4",
+    "level": "A1",
+    "field": "all",
+    "title_uz": "Present Simple to‘liq",
+    "title_en": "Present Simple to'liq",
+    "description": "Uchinchi shaxs -s, frequency adverbs, odatlar",
+    "duration": 16
+  },
+  {
+    "id": "a1-g5",
+    "level": "A1",
+    "field": "all",
+    "title_uz": "There is/are va joy predloglari",
+    "title_en": "There is/are va joy predloglari",
+    "description": "There is/are, in/on/under/next to",
+    "duration": 16
+  },
+  {
+    "id": "a1-g6",
+    "level": "A1",
+    "field": "all",
+    "title_uz": "Can, buyruq va iltimos",
+    "title_en": "Can, buyruq va iltimos",
+    "description": "Can/can’t, imperatives, polite requests",
+    "duration": 16
+  },
+  {
+    "id": "a2-g1",
+    "level": "A2",
+    "field": "all",
+    "title_uz": "Past Simple va notekis fe’llar",
+    "title_en": "Past Simple va notekis fe'llar",
+    "description": "Was/were, regular/irregular verbs, did",
+    "duration": 16
+  },
+  {
+    "id": "a2-g2",
+    "level": "A2",
+    "field": "all",
+    "title_uz": "Past Continuous va hikoya",
+    "title_en": "Past Continuous va hikoya",
+    "description": "Past Continuous, when/while bilan",
+    "duration": 16
+  },
+  {
+    "id": "a2-g3",
+    "level": "A2",
+    "field": "all",
+    "title_uz": "Present Perfect asoslari",
+    "title_en": "Present Perfect asoslari",
+    "description": "ever/never, just/already/yet, for/since",
+    "duration": 16
+  },
+  {
+    "id": "a2-g4",
+    "level": "A2",
+    "field": "all",
+    "title_uz": "Miqdor bildiruvchilar",
+    "title_en": "Miqdor bildiruvchilar",
+    "description": "some/any, much/many, a few/a little",
+    "duration": 16
+  },
+  {
+    "id": "a2-g5",
+    "level": "A2",
+    "field": "all",
+    "title_uz": "Qiyoslash, ravish va daraja",
+    "title_en": "Qiyoslash, ravish va daraja",
+    "description": "Comparative/superlative, adverbs, too/enough",
+    "duration": 16
+  },
+  {
+    "id": "a2-g6",
+    "level": "A2",
+    "field": "all",
+    "title_uz": "Kelajak va modal fe’llar",
+    "title_en": "Kelajak va modal fe'llar",
+    "description": "will/going to/present continuous, should/must/have to",
+    "duration": 16
+  },
+  {
+    "id": "b1-g1",
+    "level": "B1",
+    "field": "all",
+    "title_uz": "Zamonlar tizimi va aspekt",
+    "title_en": "Zamonlar tizimi va aspekt",
+    "description": "Present/past perfect va continuous kontrastlari",
+    "duration": 16
+  },
+  {
+    "id": "b1-g2",
+    "level": "B1",
+    "field": "all",
+    "title_uz": "Future forms va vaqt ergash gaplari",
+    "title_en": "Future forms va vaqt ergash gaplari",
+    "description": "Future continuous, future perfect, when/as soon as",
+    "duration": 16
+  },
+  {
+    "id": "b1-g3",
+    "level": "B1",
+    "field": "all",
+    "title_uz": "Barcha shart gaplar",
+    "title_en": "Barcha shart gaplar",
+    "description": "Zero, first, second, third conditionals",
+    "duration": 16
+  },
+  {
+    "id": "b1-g4",
+    "level": "B1",
+    "field": "all",
+    "title_uz": "Majhul nisbat va reported speech",
+    "title_en": "Majhul nisbat va reported speech",
+    "description": "Passive voice, say/tell, backshift",
+    "duration": 16
+  },
+  {
+    "id": "b1-g5",
+    "level": "B1",
+    "field": "all",
+    "title_uz": "Gerund va infinitive",
+    "title_en": "Gerund va infinitive",
+    "description": "Verb patterns, purpose infinitives",
+    "duration": 16
+  },
+  {
+    "id": "b1-g6",
+    "level": "B1",
+    "field": "all",
+    "title_uz": "Relative clauses va bog‘lovchilar",
+    "title_en": "Relative clauses va bog'lovchilar",
+    "description": "Defining/non-defining clauses, although/despite",
+    "duration": 16
+  },
+  {
+    "id": "b2-g1",
+    "level": "B2",
+    "field": "all",
+    "title_uz": "Murakkab zamon farqlari",
+    "title_en": "Murakkab zamon farqlari",
+    "description": "Perfect simple/continuous va narrative tenses",
+    "duration": 16
+  },
+  {
+    "id": "b2-g2",
+    "level": "B2",
+    "field": "all",
+    "title_uz": "Modal fe’llar: taxmin va afsus",
+    "title_en": "Modal fe'llar: taxmin va afsus",
+    "description": "Deduction, probability, should have/could have",
+    "duration": 16
+  },
+  {
+    "id": "b2-g3",
+    "level": "B2",
+    "field": "all",
+    "title_uz": "Aralash shart gaplar va inversiya",
+    "title_en": "Aralash shart gaplar va inversiya",
+    "description": "Mixed conditionals, unless/provided, inversion",
+    "duration": 16
+  },
+  {
+    "id": "b2-g4",
+    "level": "B2",
+    "field": "all",
+    "title_uz": "Murakkab majhul nisbat",
+    "title_en": "Murakkab majhul nisbat",
+    "description": "Causative have/get, reporting passive",
+    "duration": 16
+  },
+  {
+    "id": "b2-g5",
+    "level": "B2",
+    "field": "all",
+    "title_uz": "Murakkab gaplar va bog‘lanish",
+    "title_en": "Murakkab gaplar va bog'lanish",
+    "description": "Participle clauses, cleft sentences, cohesion",
+    "duration": 16
+  },
+  {
+    "id": "b2-g6",
+    "level": "B2",
+    "field": "all",
+    "title_uz": "So‘z yasalishi va collocation",
+    "title_en": "So'z yasalishi va collocation",
+    "description": "Prefixes/suffixes, dependent prepositions, collocations",
+    "duration": 16
+  },
+  {
+    "id": "c1-g1",
+    "level": "C1",
+    "field": "all",
+    "title_uz": "Nozik zamon tanlovi",
+    "title_en": "Nozik zamon tanlovi",
+    "description": "Aspect, time reference, narrative viewpoint",
+    "duration": 16
+  },
+  {
+    "id": "c1-g2",
+    "level": "C1",
+    "field": "all",
+    "title_uz": "Murakkab modal ma’nolar",
+    "title_en": "Murakkab modal ma'nolar",
+    "description": "Hedging, stance, past modals and speculation",
+    "duration": 16
+  },
+  {
+    "id": "c1-g3",
+    "level": "C1",
+    "field": "all",
+    "title_uz": "Inversiya va urg‘u",
+    "title_en": "Inversiya va urg'u",
+    "description": "Negative adverbial inversion, fronting, clefting",
+    "duration": 16
+  },
+  {
+    "id": "c1-g4",
+    "level": "C1",
+    "field": "all",
+    "title_uz": "Ellipsis, substitution va parallelism",
+    "title_en": "Ellipsis, substitution va parallelism",
+    "description": "Formal cohesion and concise academic style",
+    "duration": 16
+  },
+  {
+    "id": "c1-g5",
+    "level": "C1",
+    "field": "all",
+    "title_uz": "Murakkab clause va participle",
+    "title_en": "Murakkab clause va participle",
+    "description": "Reduced relative, absolute clauses, nominalisation",
+    "duration": 16
+  },
+  {
+    "id": "c1-g6",
+    "level": "C1",
+    "field": "all",
+    "title_uz": "Register, pragmatika va uslub",
+    "title_en": "Register, pragmatika va uslub",
+    "description": "Formal/informal shifts, politeness, nuance",
+    "duration": 16
+  },
+  {
+    "id": "c2-1",
+    "level": "C2",
+    "field": "all",
+    "title_uz": "C2 grammatik aniqlik va uslub",
+    "title_en": "C2 grammatik aniqlik va uslub",
+    "description": "Murakkab sintaksis, inversiya, ellipsis va registr tanlovi",
+    "duration": 16
+  },
+  {
+    "id": "c2-2",
+    "level": "C2",
+    "field": "all",
+    "title_uz": "Idiomatik frazeologiya va kollokatsiya",
+    "title_en": "Idiomatik frazeologiya va kollokatsiya",
+    "description": "Nuance, metaphor, phrasal verbs va tabiiy birikmalar",
+    "duration": 16
+  },
+  {
+    "id": "c2-3",
+    "level": "C2",
+    "field": "all",
+    "title_uz": "Ritorika va argument qurish",
+    "title_en": "Ritorika va argument qurish",
+    "description": "Counterargument, concession, stance va mantiqiy bog‘lanish",
+    "duration": 16
+  },
+  {
+    "id": "c2-4",
+    "level": "C2",
+    "field": "all",
+    "title_uz": "Akademik va professional yozuv",
+    "title_en": "Akademik va professional yozuv",
+    "description": "Sintez, parafraz, uslubiy izchillik va tahrir",
+    "duration": 16
+  },
+  {
+    "id": "c2-5",
+    "level": "C2",
+    "field": "all",
+    "title_uz": "Yashirin ma’no, kinoya va pragmatika",
+    "title_en": "Yashirin ma'no, kinoya va pragmatika",
+    "description": "Implicature, irony, understatement, cultural nuance",
+    "duration": 16
+  },
+  {
+    "id": "c2-6",
+    "level": "C2",
+    "field": "all",
+    "title_uz": "C2 integratsiyalashgan mahorat",
+    "title_en": "C2 integratsiyalashgan mahorat",
+    "description": "Murakkab matnni tahlil qilish va aniq spontan nutq",
+    "duration": 16
+  }
+]

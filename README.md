@@ -47,22 +47,33 @@ curl http://localhost:3000/api/health
 
 FastAPI porti hostga ochilmagan. Express gateway va AI xizmati yopiq Docker tarmog'ida ulanadi. AI xizmati Gemini ga chiqish uchun alohida egress tarmog'idan foydalanadi.
 
+## Vercel’da backend’ni joylash
+
+`linguabook.pages.dev` Cloudflare Pages frontend manzili bo‘lib qoladi. Uni Vercel’da custom domain sifatida kiritmang. Backend’ni GitHub’dagi shu repository’dan ikkita alohida Vercel project qilib deploy qiling; har ikkisida ham repository `MUHAMMADSHER123/linguabook` bo‘ladi.
+
+1. Avval `ai-python` root directory bilan Vercel project yarating. Framework’ni FastAPI/Python deb tanlang. Production environment’da `GEMINI_API_KEY` va gateway bilan bir xil tasodifiy `INTERNAL_SERVICE_SECRET` qiymatini kiriting; `GEMINI_MODEL` ixtiyoriy.
+2. Keyin `gateway-node` root directory bilan ikkinchi Vercel project yarating. Express/Node project bo‘lib aniqlanishi kerak. Environment variables: Neon’dan olingan `DATABASE_URL`, kuchli tasodifiy `JWT_SECRET`, AI project’dagi aynan o‘sha `INTERNAL_SERVICE_SECRET`, AI project’ning HTTPS bazaviy URL’i `AI_SERVICE_URL`, `APP_ORIGIN=https://linguabook.pages.dev`, `COOKIE_SECURE=true`, `PGSSL=true`, `GOOGLE_CLIENT_ID`, `TELEGRAM_BOT_TOKEN`, va alohida admin parolining saltli scrypt `ADMIN_PASSWORD_HASH` qiymati.
+3. Vercel’dagi AI project deploy URL’i tayyor bo‘lgach, uni gateway project’ning `AI_SERVICE_URL` qiymatiga qo‘ying. Gateway deploy bo‘lgach, uning HTTPS origin’ini Cloudflare Pages project’ning `API_ORIGIN` environment variable’iga kiriting. Masalan: `https://linguabook-api.vercel.app` — Vercel loyiha nomi boshqacha bo‘lsa, o‘z URL’ingizdan foydalaning.
+4. Har bir environment variable’ni Vercel dashboard’dagi **Settings → Environment Variables** bo‘limida Production uchun saqlang va project’ni qayta deploy qiling. Maxfiy kalitlarni GitHub, frontend, README yoki URL query’ga yozmang.
+
+Vercel’ni repository’ning root papkasidan emas, har bir project uchun ko‘rsatilgan `ai-python` yoki `gateway-node` papkasidan deploy qiling. `gateway-node/curriculum.json` Vercel root-directory build uchun kurs ma’lumotining nusxasidir; uni frontend’dagi curriculum bilan bir xil saqlang. Vercel Hobby bepul tarifida xizmat cheklovlari bor; bu sozlama sinov va kichik loyiha uchun mo‘ljallangan.
+
 ## Cloudflare Pages’da frontend va API’ni ulash
 
-Cloudflare Pages statik PWA va Functions proxy’ni ishga tushiradi, lekin Docker, PostgreSQL yoki FastAPI’ni ishga tushirmaydi. Avval Docker Compose stack’ni HTTPS qo‘llaydigan server/hostga joylang; Node gateway’ga internetdan HTTPS orqali yetish mumkin bo‘lsin, PostgreSQL va FastAPI esa faqat ichki tarmoqda qolsin. Gateway uchun HTTPS manzil, masalan `https://api.sizning-domeningiz.uz`, tayyor bo‘lishi kerak.
+Cloudflare Pages statik PWA va Functions proxy’ni ishga tushiradi. Docker Compose, PostgreSQL yoki FastAPI’ni Pages’ning o‘zi ishga tushirmaydi. Yuqoridagi usulda FastAPI va Node gateway alohida Vercel project’lariga, PostgreSQL esa Neon’ga joylanadi.
 
 Pages loyihasida Git repository’ni ulang va quyidagicha sozlang:
 
 - Root directory: `frontend`
 - Build command: bo‘sh (statik fayllar uchun build talab qilinmaydi)
 - Build output directory: `.`
-- `API_ORIGIN` production environment variable: gateway’ning faqat origin’i, masalan `https://api.sizning-domeningiz.uz` (yo‘l yoki `/api` qo‘shmang)
+- `API_ORIGIN` production environment variable: Vercel gateway’ning faqat origin’i, masalan `https://linguabook-api.vercel.app` (yo‘l yoki `/api` qo‘shmang)
 
 `frontend/functions/api/[[path]].js` Pages Function’i `/api/*` so‘rovlarini shu backend origin’iga uzatadi; shuning uchun brauzer API bilan Pages domenining o‘zida gaplashadi, auth cookie’lari esa frontend origin’ida qoladi. `API_ORIGIN` o‘zgartirilgach Pages’ni qayta deploy qiling.
 
-Backend `.env` faylida `APP_ORIGIN` ni foydalanuvchilar ochadigan Pages manziliga (masalan, `https://linguabook.pages.dev`) teng qiling. Google OAuth JavaScript origin’i, Telegram bot domeni va callback/ruxsat ro‘yxatlarida ham aynan shu frontend origin ishlatiladi. API gateway’ni alohida public origin’ga ochsangiz, uning HTTPS sertifikati to‘g‘ri bo‘lsin va boshqa port/servislarni public qilmang. `API_ORIGIN` ko‘rsatilmaguncha Pages Function API uchun 503 javob beradi.
+Vercel gateway project’da `APP_ORIGIN` ni foydalanuvchilar ochadigan Pages manziliga (masalan, `https://linguabook.pages.dev`) teng qiling. Google OAuth JavaScript origin’i va Telegram bot domeni sozlamalarida ham aynan shu frontend origin ishlatiladi. `API_ORIGIN` ko‘rsatilmaguncha Pages Function API uchun 503 javob beradi.
 
-Pages deploy’i backend’ni o‘zi yaratmaydi. Database, Gemini kaliti, Google Client ID, Telegram bot tokeni, admin hash’i va gateway servisining uzluksiz ishlashi backend host’da alohida sozlanadi. Deploy’dan keyin `/api/health`, login, tutor va `/admin/` ni sinang.
+Pages deploy’i backend’ni o‘zi yaratmaydi. Database, Gemini kaliti, Google Client ID, Telegram bot tokeni va admin hash’i Vercel project’larda alohida sozlanadi. Deploy’dan keyin `/api/health`, login, tutor va `/admin/` ni sinang.
 
 ## Qo'shilgan xavfsizlik va imkoniyatlar
 
