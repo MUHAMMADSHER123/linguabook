@@ -1,0 +1,203 @@
+"use strict";
+/* Bu faylni o'zingiz tahrirlashingiz mumkin: matnlar, darajalar, boblar, so'zlik, ovozlар. */
+
+window.LinguaData = {
+  appName: "LinguaBook Mini",
+  defaultVoiceId: "21m00Tcm4TlvDq8ikWAM", // Rachel — ElevenLabs standart ovozi
+
+  levels: [
+    { id: "A1", name: "Boshlang'ich", color: "#245b4d", tint: "#e3efe9" },
+    { id: "A2", name: "Elementar", color: "#2f6f5e", tint: "#e8f3ee" },
+    { id: "B1", name: "O'rta", color: "#8a5a1d", tint: "#f6ecd7" },
+    { id: "B2", name: "O'rtadan yuqori", color: "#7a4a6d", tint: "#f3e4ef" },
+    { id: "C1", name: "Ilg'or", color: "#31435c", tint: "#e3e9f2" },
+    { id: "C2", name: "Mukammal", color: "#263746", tint: "#e2e9ed" },
+  ],
+
+  goals: [
+    { id: "daily-life", name: "Kundalik hayot", desc: "Suhbat, do'stlar, har kunlik ishlar" },
+    { id: "it", name: "IT va dasturlash", desc: "Intervyu, hujjatlar, jamoa ishi" },
+    { id: "business", name: "Biznes", desc: "Muzokara, taqdimot, yozishmalar" },
+    { id: "travel", name: "Sayohat", desc: "Aeroport, mehmonxona, shahar" },
+    { id: "ielts", name: "IELTS", desc: "Imtihon uchun akademik ingliz tili" },
+  ],
+
+  voices: [
+    { name: "Rachel (ayol, aniq)", id: "21m00Tcm4TlvDq8ikWAM" },
+    { name: "Adam (erkak, chuqur)", id: "pNInz6obpgDQGcFmaJgB" },
+    { name: "Bella (ayol, yumshoq)", id: "EXAVITQu4vr4xnSDxMaL" },
+  ],
+
+  models: ["gemini-2.5-flash", "gemini-2.5-pro"],
+
+  /* Dars boblari: title_uz bosilsa shu mavzuda dars ochiladi (server bo'lsa — AI, bo'lmasa namuna). */
+  chapters: [
+    { id: "a1-1", level: "A1", field: "all", title_uz: "Salomlashish va tanishish", title_en: "Greetings and introductions", description: "Ismingizni, yashash joyingizni ayting.", duration: 10 },
+    { id: "a1-2", level: "A1", field: "all", title_uz: "Raqamlar va vaqt", title_en: "Numbers and time", description: "Narx, soat va kunlarni so'rang.", duration: 10 },
+    { id: "a1-3", level: "A1", field: "all", title_uz: "Oilam va uyim", title_en: "My family and home", description: "Oila a'zolari haqida gapiring.", duration: 12 },
+    { id: "a1-4", level: "A1", field: "travel", title_uz: "Aeroportda suhbat", title_en: "At the airport", description: "Ro'yxatdan o'tish va savollar.", duration: 12 },
+    { id: "a1-5", level: "A1", field: "daily-life", title_uz: "Har kuni va odatlar", title_en: "Everyday routines", description: "Present Simple: uyg'onish, ish, ovqat.", duration: 12 },
+    { id: "a1-6", level: "A1", field: "daily-life", title_uz: "Hozir nima qilyapman", title_en: "What I am doing now", description: "Present Continuous va hozirgi harakatlar.", duration: 12 },
+    { id: "a2-1", level: "A2", field: "daily-life", title_uz: "Bozor va do'konda", title_en: "At the market and shop", description: "Narx so'rash, tanlash, to'lash.", duration: 12 },
+    { id: "a2-2", level: "A2", field: "daily-life", title_uz: "Kecha va ertaga", title_en: "Yesterday and tomorrow", description: "O'tgan va kelajak haqida gapirish.", duration: 14 },
+    { id: "a2-3", level: "A2", field: "travel", title_uz: "Shaharda yo'l so'rash", title_en: "Asking for directions", description: "Chapga, o'ngga, to'g'riga boring.", duration: 12 },
+    { id: "a2-4", level: "A2", field: "daily-life", title_uz: "Rejalar va kelajak", title_en: "Plans and future", description: "Going to va will bilan rejalar.", duration: 14 },
+    { id: "a2-5", level: "A2", field: "daily-life", title_uz: "Qiyoslash va sifatlar", title_en: "Comparatives and adjectives", description: "Kattaroq, yaxshiroq, eng yaxshi.", duration: 13 },
+    { id: "b1-1", level: "B1", field: "it", title_uz: "Intervyuda o'zim haqida", title_en: "Talking about myself in an interview", description: "Tajriba va ko'nikmalarni ayting.", duration: 15 },
+    { id: "b1-2", level: "B1", field: "business", title_uz: "Uchrashuvda fikr bildirish", title_en: "Giving opinions in a meeting", description: "I agree, in my opinion kabi iboralar.", duration: 15 },
+    { id: "b1-3", level: "B1", field: "travel", title_uz: "Mehmonxonada muammo hal qilish", title_en: "Solving a problem at the hotel", description: "Xonani almashtirish, shikoyat qilish.", duration: 14 },
+    { id: "b1-4", level: "B1", field: "daily-life", title_uz: "Tajriba haqida hikoya", title_en: "Telling about past experiences", description: "Present Perfect: allaqachon, hech qachon.", duration: 16 },
+    { id: "b1-5", level: "B1", field: "business", title_uz: "Rasmiy xat va email", title_en: "Formal letters and emails", description: "Sarlavha, murojaat, xulosa.", duration: 15 },
+    { id: "b2-1", level: "B2", field: "it", title_uz: "Texnik muammoni tushuntirish", title_en: "Explaining a technical problem", description: "Sabab, ta'sir va yechimni bayon qiling.", duration: 16 },
+    { id: "b2-2", level: "B2", field: "ielts", title_uz: "Fikrni dalillash", title_en: "Supporting an opinion", description: "IELTS Writing Task 2 uchun tuzilma.", duration: 18 },
+    { id: "b2-3", level: "B2", field: "ielts", title_uz: "Shart va taxminlar", title_en: "Conditionals and hypotheses", description: "Agar ... bo'lganda edi qanday bo'lardi.", duration: 17 },
+    { id: "b2-4", level: "B2", field: "business", title_uz: "Taqdimot va muzokara", title_en: "Presentations and negotiation", description: "Ishonch bilan taqdimot qiling.", duration: 16 },
+    { id: "c1-1", level: "C1", field: "business", title_uz: "Muzokarada nozik masalalar", title_en: "Handling delicate points in negotiation", description: "Diplomatik, aniq va ishonchli nutq.", duration: 18 },
+    { id: "c1-2", level: "C1", field: "ielts", title_uz: "Akademik yozuv va uslub", title_en: "Academic writing and style", description: "Murakkab jumlalar, rasmiy ohang.", duration: 20 },
+    { id: "c1-3", level: "C1", field: "daily-life", title_uz: "Iboralar va madaniy farqlar", title_en: "Idioms and cultural nuance", description: "Idiomalar, kinoya va rasmiy/norasmiy nutq.", duration: 18 },
+    { id: "a1-g1", level: "A1", field: "all", title_uz: "Ot va artikllar: a/an/the", title_en: "Ot va artikllar: a/an/the", description: "Singular/plural, sanaladigan otlar va a/an/the", duration: 16 },
+    { id: "a1-g2", level: "A1", field: "all", title_uz: "Olmoshlar va egalik", title_en: "Olmoshlar va egalik", description: "Subject/object pronouns, my/your, this/that", duration: 16 },
+    { id: "a1-g3", level: "A1", field: "all", title_uz: "Savollar va inkor", title_en: "Savollar va inkor", description: "Be/do bilan savol, inkor va qisqa javob", duration: 16 },
+    { id: "a1-g4", level: "A1", field: "all", title_uz: "Present Simple to‘liq", title_en: "Present Simple to'liq", description: "Uchinchi shaxs -s, frequency adverbs, odatlar", duration: 16 },
+    { id: "a1-g5", level: "A1", field: "all", title_uz: "There is/are va joy predloglari", title_en: "There is/are va joy predloglari", description: "There is/are, in/on/under/next to", duration: 16 },
+    { id: "a1-g6", level: "A1", field: "all", title_uz: "Can, buyruq va iltimos", title_en: "Can, buyruq va iltimos", description: "Can/can’t, imperatives, polite requests", duration: 16 },
+    { id: "a2-g1", level: "A2", field: "all", title_uz: "Past Simple va notekis fe’llar", title_en: "Past Simple va notekis fe'llar", description: "Was/were, regular/irregular verbs, did", duration: 16 },
+    { id: "a2-g2", level: "A2", field: "all", title_uz: "Past Continuous va hikoya", title_en: "Past Continuous va hikoya", description: "Past Continuous, when/while bilan", duration: 16 },
+    { id: "a2-g3", level: "A2", field: "all", title_uz: "Present Perfect asoslari", title_en: "Present Perfect asoslari", description: "ever/never, just/already/yet, for/since", duration: 16 },
+    { id: "a2-g4", level: "A2", field: "all", title_uz: "Miqdor bildiruvchilar", title_en: "Miqdor bildiruvchilar", description: "some/any, much/many, a few/a little", duration: 16 },
+    { id: "a2-g5", level: "A2", field: "all", title_uz: "Qiyoslash, ravish va daraja", title_en: "Qiyoslash, ravish va daraja", description: "Comparative/superlative, adverbs, too/enough", duration: 16 },
+    { id: "a2-g6", level: "A2", field: "all", title_uz: "Kelajak va modal fe’llar", title_en: "Kelajak va modal fe'llar", description: "will/going to/present continuous, should/must/have to", duration: 16 },
+    { id: "b1-g1", level: "B1", field: "all", title_uz: "Zamonlar tizimi va aspekt", title_en: "Zamonlar tizimi va aspekt", description: "Present/past perfect va continuous kontrastlari", duration: 16 },
+    { id: "b1-g2", level: "B1", field: "all", title_uz: "Future forms va vaqt ergash gaplari", title_en: "Future forms va vaqt ergash gaplari", description: "Future continuous, future perfect, when/as soon as", duration: 16 },
+    { id: "b1-g3", level: "B1", field: "all", title_uz: "Barcha shart gaplar", title_en: "Barcha shart gaplar", description: "Zero, first, second, third conditionals", duration: 16 },
+    { id: "b1-g4", level: "B1", field: "all", title_uz: "Majhul nisbat va reported speech", title_en: "Majhul nisbat va reported speech", description: "Passive voice, say/tell, backshift", duration: 16 },
+    { id: "b1-g5", level: "B1", field: "all", title_uz: "Gerund va infinitive", title_en: "Gerund va infinitive", description: "Verb patterns, purpose infinitives", duration: 16 },
+    { id: "b1-g6", level: "B1", field: "all", title_uz: "Relative clauses va bog‘lovchilar", title_en: "Relative clauses va bog'lovchilar", description: "Defining/non-defining clauses, although/despite", duration: 16 },
+    { id: "b2-g1", level: "B2", field: "all", title_uz: "Murakkab zamon farqlari", title_en: "Murakkab zamon farqlari", description: "Perfect simple/continuous va narrative tenses", duration: 16 },
+    { id: "b2-g2", level: "B2", field: "all", title_uz: "Modal fe’llar: taxmin va afsus", title_en: "Modal fe'llar: taxmin va afsus", description: "Deduction, probability, should have/could have", duration: 16 },
+    { id: "b2-g3", level: "B2", field: "all", title_uz: "Aralash shart gaplar va inversiya", title_en: "Aralash shart gaplar va inversiya", description: "Mixed conditionals, unless/provided, inversion", duration: 16 },
+    { id: "b2-g4", level: "B2", field: "all", title_uz: "Murakkab majhul nisbat", title_en: "Murakkab majhul nisbat", description: "Causative have/get, reporting passive", duration: 16 },
+    { id: "b2-g5", level: "B2", field: "all", title_uz: "Murakkab gaplar va bog‘lanish", title_en: "Murakkab gaplar va bog'lanish", description: "Participle clauses, cleft sentences, cohesion", duration: 16 },
+    { id: "b2-g6", level: "B2", field: "all", title_uz: "So‘z yasalishi va collocation", title_en: "So'z yasalishi va collocation", description: "Prefixes/suffixes, dependent prepositions, collocations", duration: 16 },
+    { id: "c1-g1", level: "C1", field: "all", title_uz: "Nozik zamon tanlovi", title_en: "Nozik zamon tanlovi", description: "Aspect, time reference, narrative viewpoint", duration: 16 },
+    { id: "c1-g2", level: "C1", field: "all", title_uz: "Murakkab modal ma’nolar", title_en: "Murakkab modal ma'nolar", description: "Hedging, stance, past modals and speculation", duration: 16 },
+    { id: "c1-g3", level: "C1", field: "all", title_uz: "Inversiya va urg‘u", title_en: "Inversiya va urg'u", description: "Negative adverbial inversion, fronting, clefting", duration: 16 },
+    { id: "c1-g4", level: "C1", field: "all", title_uz: "Ellipsis, substitution va parallelism", title_en: "Ellipsis, substitution va parallelism", description: "Formal cohesion and concise academic style", duration: 16 },
+    { id: "c1-g5", level: "C1", field: "all", title_uz: "Murakkab clause va participle", title_en: "Murakkab clause va participle", description: "Reduced relative, absolute clauses, nominalisation", duration: 16 },
+    { id: "c1-g6", level: "C1", field: "all", title_uz: "Register, pragmatika va uslub", title_en: "Register, pragmatika va uslub", description: "Formal/informal shifts, politeness, nuance", duration: 16 },
+    { id: "c2-1", level: "C2", field: "all", title_uz: "C2 grammatik aniqlik va uslub", title_en: "C2 grammatik aniqlik va uslub", description: "Murakkab sintaksis, inversiya, ellipsis va registr tanlovi", duration: 16 },
+    { id: "c2-2", level: "C2", field: "all", title_uz: "Idiomatik frazeologiya va kollokatsiya", title_en: "Idiomatik frazeologiya va kollokatsiya", description: "Nuance, metaphor, phrasal verbs va tabiiy birikmalar", duration: 16 },
+    { id: "c2-3", level: "C2", field: "all", title_uz: "Ritorika va argument qurish", title_en: "Ritorika va argument qurish", description: "Counterargument, concession, stance va mantiqiy bog‘lanish", duration: 16 },
+    { id: "c2-4", level: "C2", field: "all", title_uz: "Akademik va professional yozuv", title_en: "Akademik va professional yozuv", description: "Sintez, parafraz, uslubiy izchillik va tahrir", duration: 16 },
+    { id: "c2-5", level: "C2", field: "all", title_uz: "Yashirin ma’no, kinoya va pragmatika", title_en: "Yashirin ma'no, kinoya va pragmatika", description: "Implicature, irony, understatement, cultural nuance", duration: 16 },
+    { id: "c2-6", level: "C2", field: "all", title_uz: "C2 integratsiyalashgan mahorat", title_en: "C2 integratsiyalashgan mahorat", description: "Murakkab matnni tahlil qilish va aniq spontan nutq", duration: 16 }
+  ],
+
+  /* 12 savolli placement testi — to'g'ri javoblar shu yerda (correct: indeks 0..2). */
+  placementQuestions: [
+    { id: "q1", level: "A1", skill: "grammar", prompt: "I ___ a student.", options: ["am", "is", "are"], correct: 0 },
+    { id: "q2", level: "A1", skill: "vocabulary", prompt: "'Olma' so'zining inglizchasi qaysi?", options: ["Apple", "Orange", "Bread"], correct: 0 },
+    { id: "q3", level: "A2", skill: "grammar", prompt: "She ___ to work by bus every day.", options: ["go", "goes", "going"], correct: 1 },
+    { id: "q4", level: "A2", skill: "reading", prompt: "'Tom usually walks to school, but today he is taking the bus because it is raining.' Why is Tom taking the bus today?", options: ["He is late.", "It is raining.", "He dislikes walking."], correct: 1 },
+    { id: "q5", level: "B1", skill: "vocabulary", prompt: "If a meeting is 'postponed', it is...", options: ["moved to a later time", "cancelled forever", "shortened"], correct: 0 },
+    { id: "q6", level: "B1", skill: "grammar", prompt: "I ___ this book twice, so I know how it ends.", options: ["read", "have read", "am reading"], correct: 1 },
+    { id: "q7", level: "B2", skill: "reading", prompt: "'Although the new policy reduced costs, staff said it made collaboration harder. Managers will review it next quarter.' What will managers most likely do?", options: ["End collaboration.", "Consider the policy again.", "Increase costs immediately."], correct: 1 },
+    { id: "q8", level: "B2", skill: "grammar", prompt: "If the team ___ the warning earlier, it might have avoided the delay.", options: ["noticed", "had noticed", "would notice"], correct: 1 },
+    { id: "q9", level: "C1", skill: "vocabulary", prompt: "Her account was 'compelling', meaning it was...", options: ["convincing and engaging", "deliberately unclear", "unusually brief"], correct: 0 },
+    { id: "q10", level: "C1", skill: "grammar", prompt: "___ had the announcement been made than the phones began ringing.", options: ["No sooner", "Hardly", "Only if"], correct: 0 },
+    { id: "q11", level: "C2", skill: "vocabulary", prompt: "'The proposal was rejected as untenable.' What does 'untenable' mean?", options: ["Impossible to defend or maintain", "Unusually expensive", "Widely celebrated"], correct: 0 },
+    { id: "q12", level: "C2", skill: "grammar", prompt: "Not until the final chapter ___ the narrator's account.", options: ["we understand", "do we understand", "we understood"], correct: 1 },
+  ],
+
+  /* Tap-to-translate so'zligi: inglizcha so'z -> o'zbekcha tarjima. */
+  dictionary: {
+    hello: "salom", hi: "salom", thanks: "rahmat", welcome: "xush kelibsiz",
+    team: "jamoa", meeting: "yig'ilish", work: "ish", today: "bugun",
+    morning: "ertalab", friend: "do'st", family: "oila", home: "uy",
+    school: "maktab", book: "kitob", time: "vaqt", day: "kun",
+    good: "yaxshi", great: "ajoyib", new: "yangi", colleague: "hamkasb",
+    conversation: "suhbat", project: "loyiha", help: "yordam bermoq",
+    please: "iltimos", yes: "ha", no: "yo'q", water: "suv",
+    coffee: "qahva", ticket: "chipta", flight: "parvoz", hotel: "mehmonxona",
+    room: "xona", city: "shahar", travel: "sayohat qilmoq", journey: "sayohat",
+    learn: "o'rganmoq", english: "ingliz tili", speak: "gapirmoq",
+    understand: "tushunmoq", question: "savol", answer: "javob",
+    idea: "g'oya", plan: "reja", goal: "maqsad", success: "muvaffaqiyat",
+  },
+
+  /* Server bo'lmaganda ochiladigan namuna dars (qisqartirilmagan, to'liq shakl). */
+  sampleLesson: {
+    lesson_meta: { level: "A1", field: "daily-life", title_uz: "Salomlashish va tanishish", title_en: "Greetings and introductions", estimated_time_minutes: 10 },
+    hook_and_motivation_uz: "Ingliz tilida salomlashishni bilish — har qanday suhbatning eshigi. Bugun siz o'zingizni ishonch bilan tanishtirasiz va yangi odam bilan birinchi gapni dadil boshlaysiz.",
+    learning_goals_uz: ["Salomlashishning 5 ta usulini bilasiz", "O'zingizni tanishtira olasiz", "Yangi odam bilan birinchi gapni boshlaysiz"],
+    core_explanation_uz: "## Eng kerakli uchta gap\n\n1. **Hello!** — Salom! Eng oddiy va hamma joyda ishlatiladigan salom.\n2. **My name is ...** — Mening ismim ... . Bo'sh joyga ismingizni qo'ying.\n3. **Nice to meet you!** — Siz bilan tanishganimdan xursandman!\n\nJavob berishda: **Nice to meet you too!** — Men ham siz bilan tanishganimdan xursandman.",
+    grammar_focus: {
+      title_uz: "Be fe'li: am / is / are",
+      rule_uz: "'Bo'lmoq' degan ma'noni bildiradi. I bilan am, u/biz ular bilan is/are ishlatiladi.",
+      formula_en: "I am ... / He-She-It is ... / You-We-They are ...",
+      examples: [
+        { en: "I am a student.", uz: "Men o'quvchiman." },
+        { en: "She is my colleague.", uz: "U mening hamkasbim." },
+        { en: "We are a friendly team.", uz: "Biz do'stona jamoamiz." },
+      ],
+      common_mistake_uz: "'I is' yoki 'She are' demang. Har doim I → am, she/he/it → is, you/we/they → are.",
+    },
+    uzbek_speaker_trap_uz: "O'zbek tilida 'Yaxshimisiz?' deyish odati inglizchaga ko'chmaydi. Inglizcha 'How are you?' savoliga 'I am fine, thank you' deb javob beriladi — sog'liq haqida uzun hikoya aytilmaydi.",
+    memory_hack_uz: "Hello — My name is — Nice to meet you. Uch gapni bitta zanjirdek eslang: eshikni och, ismni ayt, tabassum qil.",
+    pronunciation_tip_uz: "'Nice to meet you' tez gapirganda bitta oqimdek yangraydi: nais-tuh-MEE-tyoo. Har bir so'zni alohida ajratmang.",
+    pronunciation_drills: [
+      { phrase_en: "Nice to meet you", sound_focus_uz: "th va ou tovushlari", tip_uz: "Tilni tishlar orasiga qo'yib, yumshoq puflang." },
+      { phrase_en: "My name is Jasur", sound_focus_uz: "my va name uyg'unligi", tip_uz: "My so'zini cho'zib ayting: maay neym." },
+    ],
+    pop_culture_example: { reference_uz: "Seriallardagi yangi jamoaga qo'shilish sahnasi", en: "Hi, I'm Sam. It's great to be here.", uz: "Salom, men Semman. Bu yerda bo'lish juda yoqimli." },
+    real_life_examples: [
+      { situation_uz: "Yangi hamkasb bilan tanishish", en: "Hello! My name is Jasur. Nice to meet you.", uz: "Salom! Mening ismim Jasur. Siz bilan tanishganimdan xursandman.", native_pronunciation_tip_uz: "'Nice to meet you' ni tez, bir nafasda ayting." },
+      { situation_uz: "Salomlashishga javob", en: "Hi! Nice to meet you too.", uz: "Salom! Men ham siz bilan tanishganimdan xursandman.", native_pronunciation_tip_uz: "'too' so'zi oxirida yumshoq aytiladi." },
+    ],
+    essential_vocabulary: [
+      { word_en: "hello", part_of_speech: "interjection", transcription: "[həˈləʊ]", translation_uz: "salom", collocation_en: "say hello", collocation_uz: "salom bermoq", context_sentence_en: "Say hello to my team.", context_sentence_uz: "Jamoamga salom bering." },
+      { word_en: "team", part_of_speech: "noun", transcription: "[tiːm]", translation_uz: "jamoa", collocation_en: "a friendly team", collocation_uz: "do'stona jamoa", context_sentence_en: "I work with a friendly team.", context_sentence_uz: "Men do'stona jamoa bilan ishlayman." },
+      { word_en: "colleague", part_of_speech: "noun", transcription: "[ˈkɒliːɡ]", translation_uz: "hamkasb", collocation_en: "my new colleague", collocation_uz: "yangi hamkasbim", context_sentence_en: "My colleague is very kind.", context_sentence_uz: "Hamkasbim juda mehribon." },
+    ],
+    reading_passage: {
+      title_en: "Meeting a new colleague",
+      text_en: "Hello! My name is Jasur. I am from Tashkent and I work in a friendly team. Today I meet my new colleague, Alex. Alex is kind and helpful. We say hello and smile. It is a good start to the day.",
+      translation_uz: "Salom! Mening ismim Jasur. Men Toshkentdanman va do'stona jamoada ishlayman. Bugun yangi hamkasbim Aleks bilan uchrashaman. Aleks mehribon va yordamchi. Biz salomlashamiz va tabassum qilamiz. Bu kunning yaxshi boshlanishi.",
+    },
+    immersive_dialogue: {
+      setting_uz: "Ofisda yangi xodim bilan birinchi uchrashuv",
+      full_audio_script_en: "Hello! My name is Alex. Nice to meet you. Hi, I'm Jasur. Nice to meet you too. I work with a friendly team. That is great. Welcome to the team!",
+      lines: [
+        { speaker: "Alex", en: "Hello! My name is Alex. Nice to meet you.", uz: "Salom! Mening ismim Aleks. Siz bilan tanishganimdan xursandman." },
+        { speaker: "Jasur", en: "Hi, I'm Jasur. Nice to meet you too.", uz: "Salom, men Jasurman. Men ham siz bilan tanishganimdan xursandman." },
+        { speaker: "Alex", en: "I work with a friendly team.", uz: "Men do'stona jamoa bilan ishlayman." },
+        { speaker: "Jasur", en: "That is great. Welcome to the team!", uz: "Bu ajoyib. Jamoaga xush kelibsiz!" },
+      ],
+    },
+    mini_podcast_script_en: "Hello, and welcome back. Today we practice greetings. Say hello, give your name, and smile. Nice to meet you is a warm and friendly phrase. Practice it today with a new colleague, and you will feel more confident tomorrow.",
+    interactive_practice: [
+      { type: "multiple_choice", question_uz: "Yangi odam bilan tanishganda qaysi gap mos?", options: ["Goodbye!", "Nice to meet you!", "See you tomorrow!"], correct_answer: "Nice to meet you!", explanation_uz: "'Nice to meet you' — tanishish paytida aytiladigan iboradir." },
+      { type: "multiple_choice", question_uz: "'My name is ...' gapidagi bo'sh joyga nima qo'yiladi?", options: ["Ismingiz", "Shahar nomi", "Vaqt"], correct_answer: "Ismingiz", explanation_uz: "'My name is' dan keyin ism aytiladi." },
+    ],
+    fill_blank_practice: [
+      { sentence_en: "Hello! My name ___ Jasur.", answer_en: "is", hint_uz: "I → am, u → is, biz → are. Bu yerda Jasur uchinchi shaxs." },
+      { sentence_en: "Nice to ___ you!", answer_en: "meet", hint_uz: "'Tanishganimdan xursandman' iborasidagi fe'l." },
+    ],
+    writing_task: {
+      prompt_uz: "Yangi tanishingizga 3 ta gap yozing: salom, ism, shahar.",
+      useful_phrases_en: ["Hello, my name is ...", "I am from ...", "Nice to meet you"],
+      model_sentence_en: "Hello! My name is Jasur. I am from Tashkent.",
+    },
+    speaking_task_uz: "Ovoz chiqarib ayting: Hello! My name is ... I am from ... Nice to meet you! — 3 marta takrorlang.",
+    review_checklist_uz: ["Hello / Hi ayta olasizmi?", "My name is ... deya olasizmi?", "Nice to meet you ayta olasizmi?", "I am / She is / We are farqini bilasizmi?"],
+    mini_challenge_uz: "Bugun kamida bitta odamga inglizcha salom bering va ismingizni ayting: 'Hello! My name is ... Nice to meet you!'",
+  },
+
+  texts: {
+    heroTitle: "Ravonlik sari har kuni bir qadam.",
+    heroSubtitle: "O'zbekcha tushuntirish, haqiqiy suhbatlar va shaxsiy AI repetitor — barchasi bir joyda.",
+    topicPlaceholder: "Nimani o'rganmoqchisiz? Masalan: aeroportda suhbat",
+    emptyLibrary: "Kitobingiz hali bo'sh. Birinchi darsni yarating — u shu yerda saqlanadi.",
+    offlineNote: "Internet bo'lmasa ham saqlangan darslar va keshlangan audiolar ishlaydi.",
+  },
+};

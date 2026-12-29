@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>LinguaBook — Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body{min-height:100vh;padding:24px 16px}.admin-shell{max-width:900px;margin:0 auto}.admin-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.admin-stat{padding:16px;border-radius:14px;background:var(--secondary-bg)}.admin-stat b{display:block;font-size:24px}.admin-stat span{font-size:12px;color:var(--hint)}.admin-table{width:100%;border-collapse:collapse;font-size:13px}.admin-table th,.admin-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.admin-scroll{overflow:auto}.admin-error{color:var(--danger);min-height:24px}
+  </style>
+</head>
+<body>
+<main class="admin-shell">
+  <div class="kicker">LINGUABOOK · XUSUSIY BOSHQARUV</div><h1>Admin panel</h1>
+  <section id="login-panel" class="admin-card" hidden>
+    <h2>Admin sifatida kirish</h2><p class="muted">Parol serverda xeshlangan shaklda tekshiriladi.</p>
+    <form id="login-form"><label class="field-label" for="admin-password">Admin paroli</label><input class="field-input" id="admin-password" type="password" autocomplete="current-password" maxlength="256" required><button class="btn-primary" type="submit" style="margin-top:12px">Kirish</button><p class="admin-error" id="login-error" role="alert"></p></form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="row-between"><h2>Umumiy holat</h2><button class="btn-ghost" id="logout">Chiqish</button></div>
+    <p id="panel-error" class="admin-error" role="alert"></p>
+    <div id="stats" class="admin-card admin-grid"></div>
+    <section class="admin-card"><h2>Oxirgi foydalanuvchilar</h2><div class="admin-scroll"><table class="admin-table"><thead><tr><th>Ism</th><th>Hisoblar</th><th>Darslar</th><th>Bajarilgan</th><th>Ro‘yxatdan o‘tgan</th></tr></thead><tbody id="users"></tbody></table></div><p class="muted">Eng yangi 100 ta profil ko‘rsatiladi; maxfiy login ma’lumotlari ko‘rsatilmaydi.</p></section>
+  </section>
+</main>
+<script src="/admin/admin.js" defer></script>
+</body></html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LinguaBook">
+  <rect width="512" height="512" rx="112" fill="#10264d"/>
+  <path d="M256 239c-44-30-93-39-145-25v143c56-13 101-4 145 28V239Z" fill="#70c7ff" stroke="#c2e9ff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M256 239c44-30 93-39 145-25v143c-56-13-101-4-145 28V239Z" fill="#4aa5f0" stroke="#c2e9ff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M256 241v142" fill="none" stroke="#e6f6ff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M139 270c35-7 64-3 91 8M139 303c35-7 64-3 91 8M373 270c-35-7-64-3-91 8m91 25c-35-7-64-3-91 8" fill="none" stroke="#e7f5ff" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+  <path d="M256 90c13 36 25 49 61 62-36 13-48 26-61 62-13-36-25-49-61-62 36-13 48-26 61-62Z" fill="#ffd15c" stroke="#ffe6a0" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="256" cy="152" r="8" fill="#fff4d2"/>
+</svg>
