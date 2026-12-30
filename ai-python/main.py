@@ -55,6 +55,11 @@ class TutorRequest(BaseModel):
 
 app=FastAPI(title='LinguaBook AI Engine',version='1.0.0',docs_url=None,redoc_url=None)
 
+class TTSRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    text:str=Field(min_length=1,max_length=3000)
+
+
 @app.get('/health')
 async def health():
     return {'ok':True,'configured':bool(GEMINI_API_KEY and INTERNAL_SECRET)}
@@ -141,3 +146,48 @@ Faqat foydalanuvchiga beriladigan javobni qaytar.'''
     except Exception as e:
         log.warning('Tutor request failed: %s',type(e).__name__)
         raise HTTPException(status_code=502,detail='AI javobida vaqtinchalik xatolik yuz berdi.') from None
+
+
+
+@app.post('/speech')
+async def speech(req:TTSRequest,x_internal_secret:str=Header(default='',alias='X-Internal-Secret')):
+    if not INTERNAL_SECRET or not hmac.compare_digest(x_internal_secret,INTERNAL_SECRET):
+        raise HTTPException(status_code=401,detail='Ruxsat berilmadi.')
+    if not GEMINI_API_KEY:
+        raise HTTPException(status_code=503,detail='Ovoz xizmati sozlanmagan.')
+    clean=re.sub(r'[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]',' ',req.text).strip()
+    if not clean:
+        raise HTTPException(status_code=400,detail='Ovoz uchun matn bo‘sh.')
+    prompt='Read the following English-learning tutor response naturally and clearly. Use a warm, calm, friendly adult male voice. Speak at a moderate pace with clear pronunciation. Do not add, omit, or translate words. Text: '+clean
+    url=f'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent'
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            r=await client.post(url,params={'key':GEMINI_API_KEY},json={
+                'contents':[{'parts':[{'text':prompt}]}],
+                'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Charon'}}}}
+            })
+        if r.status_code>=400:
+            log.warning('Gemini speech upstream returned HTTP %s',r.status_code)
+            raise HTTPException(status_code=502,detail='Muhammad ovozi hozir javob bera olmadi.')
+        data=r.json()
+        parts=data.get('candidates',[{}])[0].get('content',{}).get('parts',[])
+        audio=next((p.get('inlineData') or p.get('inline_data') for p in parts if p.get('inlineData') or p.get('inline_data')),None)
+        if not audio or not audio.get('data'):
+            raise ValueError('No generated audio')
+        import base64, struct
+        raw=base64.b64decode(audio['data'])
+        mime=str(audio.get('mimeType') or audio.get('mime_type') or 'audio/L16;rate=24000').lower()
+        if raw[:4] != b'RIFF':
+            rate_match=re.search(r'rate=(\\d+)',mime)
+            sample_rate=int(rate_match.group(1)) if rate_match else 24000
+            channels=1
+            bits=16
+            byte_rate=sample_rate*channels*bits//8
+            header=b'RIFF'+struct.pack('<I',36+len(raw))+b'WAVEfmt '+struct.pack('<IHHIIHH',16,1,channels,sample_rate,byte_rate,channels*bits//8,bits)+b'data'+struct.pack('<I',len(raw))
+            raw=header+raw
+        return {'audioBase64':base64.b64encode(raw).decode('ascii'),'mimeType':'audio/wav','voice':'Muhammad'}
+    except HTTPException:
+        raise
+    except Exception as e:
+        log.warning('Speech generation failed: %s',type(e).__name__)
+        raise HTTPException(status_code=502,detail='Ovoz yaratishda vaqtinchalik xatolik yuz berdi.') from None
