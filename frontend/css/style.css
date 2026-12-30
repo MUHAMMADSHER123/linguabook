@@ -440,3 +440,6 @@ p { margin: 6px 0; }
 @media (min-width: 640px) {
   .skill-grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+
+.install-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:12px;font-weight:750;white-space:nowrap}.install-btn[hidden]{display:none!important}@media(max-width:380px){.install-btn{font-size:10px;padding:0 8px}}

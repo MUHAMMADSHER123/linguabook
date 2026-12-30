@@ -33,18 +33,22 @@
     if (installBtn) installBtn.hidden = false;
   });
   if (installBtn) {
+    installBtn.hidden = false;
     installBtn.addEventListener("click", function () {
       if (!deferredInstall) {
-        TG.showAlert("Brauzer menyusidan ‘Ilovani o‘rnatish’ yoki ‘Add to Home Screen’ni tanlang.");
+        TG.showAlert("Ilovani o‘rnatish uchun Chrome menyusini (⋮) oching va ‘Ilovani o‘rnatish’ yoki ‘Bosh ekranga qo‘shish’ni tanlang.");
         return;
       }
       deferredInstall.prompt();
-      deferredInstall.userChoice.then(function () {
+      deferredInstall.userChoice.then(function (choice) {
         deferredInstall = null;
-        installBtn.hidden = true;
+        if (choice && choice.outcome === "accepted") installBtn.hidden = true;
       });
     });
   }
+  window.addEventListener("appinstalled", function () {
+    if (installBtn) installBtn.hidden = true;
+  });
 
   /* ---------- Topbar ---------- */
   function refreshTopbar() {
