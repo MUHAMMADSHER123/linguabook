@@ -155,7 +155,7 @@ async def speech(req:TTSRequest,x_internal_secret:str=Header(default='',alias='X
         raise HTTPException(status_code=401,detail='Ruxsat berilmadi.')
     if not GEMINI_API_KEY:
         raise HTTPException(status_code=503,detail='Ovoz xizmati sozlanmagan.')
-    clean=re.sub(r'[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]',' ',req.text).strip()
+    clean=re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]',' ',req.text).strip()
     if not clean:
         raise HTTPException(status_code=400,detail='Ovoz uchun matn bo‘sh.')
     prompt='Read the following English-learning tutor response naturally and clearly. Use a warm, calm, friendly adult male voice. Speak at a moderate pace with clear pronunciation. Do not add, omit, or translate words. Text: '+clean
@@ -178,7 +178,7 @@ async def speech(req:TTSRequest,x_internal_secret:str=Header(default='',alias='X
         raw=base64.b64decode(audio['data'])
         mime=str(audio.get('mimeType') or audio.get('mime_type') or 'audio/L16;rate=24000').lower()
         if raw[:4] != b'RIFF':
-            rate_match=re.search(r'rate=(\\d+)',mime)
+            rate_match=re.search(r'rate=(\d+)',mime)
             sample_rate=int(rate_match.group(1)) if rate_match else 24000
             channels=1
             bits=16
