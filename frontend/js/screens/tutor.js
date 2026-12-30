@@ -55,26 +55,49 @@ window.LinguaTutor = (function () {
       return n;
     }
 
+    var activeAudio = null;
     function addSpeakButton(messageNode, text) {
-      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-      var button = el("button", "voice-read-btn", "Javobni eshitish");
+      var button = el("button", "voice-read-btn", "🔊 Muhammad ovozida eshitish");
       button.type = "button";
-      button.setAttribute("aria-label", "AI javobini ovoz chiqarib o‘qish");
-      button.addEventListener("click", function () {
-        if (window.speechSynthesis.speaking) {
-          window.speechSynthesis.cancel();
-          button.textContent = "Javobni eshitish";
+      button.setAttribute("aria-label", "Muhammad ovozida AI javobini eshitish");
+      button.addEventListener("click", async function () {
+        if (activeAudio) {
+          activeAudio.pause();
+          activeAudio = null;
+          button.textContent = "🔊 Muhammad ovozida eshitish";
           return;
         }
-        var utterance = new window.SpeechSynthesisUtterance(text);
-        utterance.lang = "uz-UZ";
-        utterance.rate = 0.92;
-        utterance.onend = utterance.onerror = function () {
-          button.textContent = "Javobni eshitish";
-        };
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utterance);
-        button.textContent = "To‘xtatish";
+        button.disabled = true;
+        button.textContent = "Ovoz tayyorlanmoqda…";
+        try {
+          var response = await fetch("/api/voice", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: text.slice(0, 3000) })
+          });
+          var data = await response.json().catch(function () { return {}; });
+          if (!response.ok || !data.audioBase64) throw new Error(data.error || "Ovoz yaratilmadi.");
+          var binary = atob(data.audioBase64);
+          var bytes = new Uint8Array(binary.length);
+          for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+          var audioUrl = URL.createObjectURL(new Blob([bytes], { type: data.mimeType || "audio/wav" }));
+          var audio = new Audio(audioUrl);
+          activeAudio = audio;
+          audio.onended = audio.onerror = function () {
+            URL.revokeObjectURL(audioUrl);
+            if (activeAudio === audio) activeAudio = null;
+            button.textContent = "🔊 Muhammad ovozida eshitish";
+            button.disabled = false;
+          };
+          await audio.play();
+          button.textContent = "⏹ To‘xtatish";
+        } catch (err) {
+          button.textContent = "Ovoz xatosi — qayta urinish";
+          status.textContent = err.message || "Muhammad ovozi ishlamadi.";
+        } finally {
+          button.disabled = false;
+        }
       });
       messageNode.appendChild(button);
     }
