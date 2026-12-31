@@ -8,6 +8,13 @@ Har bir versiya alohida branch’da saqlanadi. Hozircha hech biri main branch’
 | V2 — Media Learning | [v2-media-learning](https://github.com/MUHAMMADSHER123/linguabook/tree/v2-media-learning) | V1 + mavzuga mos YouTube video va Spotify musiqa qidiruvi. |
 | V3 — Smart Review | [v3-smart-review](https://github.com/MUHAMMADSHER123/linguabook/tree/v3-smart-review) | V2 + so‘zlarni 1/3/7/14/30 kunlik interval bilan takrorlash. |
 
+## Avvaldan mavjud funksiyalar
+- Bosh sahifa, A1–C2 darslar va kurs dasturi.
+- Darslar kutubxonasi, tutor/AI suhbat, ovozli funksiya va progress.
+- Google va Telegram orqali kirish, profil, admin panel.
+- PWA o‘rnatish va mobil interfeys.
+- V1–V3 shu mavjud qismlarni o‘chirib tashlamaydi; ular ustiga yangi bo‘limlar qo‘shadi.
+
 ## Muhim
 - main — mavjud asosiy kod, o‘zgartirilmagan.
 - feature/vocabulary-dictionary — V1 uchun ishlab chiqish branch’i.
