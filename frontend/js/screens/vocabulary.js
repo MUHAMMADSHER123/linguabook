@@ -116,6 +116,39 @@ window.LinguaVocabulary = (function () {
             saveWord(data.word || clean, "");
           });
           card.appendChild(save);
+          var aiButton = el("button", "btn-ghost vocab-ai", "O‘zbekcha tarjima va kasbiy misollar");
+          aiButton.type = "button";
+          var aiResult = el("div", "vocab-ai-result");
+          aiButton.addEventListener("click", async function () {
+            aiButton.disabled = true;
+            aiButton.textContent = "AI izoh tayyorlamoqda…";
+            aiResult.textContent = "";
+            var profile = S.state.profile || {};
+            var definitions = (data.meanings || []).map(function (m) {
+              return (m.partOfSpeech || "") + ": " + (m.definitions || []).slice(0, 2).map(function (d) { return d.definition; }).join("; ");
+            }).join("\\n");
+            var message = "Inglizcha so‘z: " + (data.word || clean) + "\\nLug‘at ta’riflari: " + definitions.slice(0, 1800) +
+              "\\nO‘quvchining kasbiy yo‘nalishi: " + String(profile.goal || "umumiy ingliz tili") +
+              "\\nO‘zbek tilida aniq tarjimasini, so‘z turkumini, CEFR darajasini (taxmin bo‘lsa taxmin deb belgila), 3 ta tabiiy misol va tarjimasini, kasbiy yo‘nalishga mos 2 ta collocation va ularning misolini, keng tarqalgan xatoni tushuntir. Ma’no kontekstga qarab farqlansa, alohida ko‘rsat. Javobni tartibli va ixcham yoz.";
+            try {
+              var response = await fetch("/api/tutor", {
+                method: "POST", credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: message, level: profile.level || "A1", history: [] })
+              });
+              var payload = await response.json().catch(function () { return {}; });
+              if (!response.ok) throw new Error(payload.error || "AI tarjima tayyorlanmadi.");
+              var reply = String(payload.reply || "").slice(0, 5000);
+              aiResult.textContent = reply;
+              saveWord(data.word || clean, reply);
+              aiButton.textContent = "Tarjima saqlandi ✓";
+            } catch (err) {
+              aiResult.textContent = err.message || "AI xizmati vaqtincha ishlamayapti.";
+              aiButton.textContent = "Qayta urinish";
+            } finally { aiButton.disabled = false; }
+          });
+          card.appendChild(aiButton);
+          card.appendChild(aiResult);
           result.appendChild(card);
         })
         .catch(function (err) {
