@@ -22,7 +22,7 @@ const COOKIE = 'lb_session';
 const ADMIN_COOKIE = 'lb_admin';
 const MAX_AGE = 86400;
 app.disable('x-powered-by'); app.set('trust proxy', Number(process.env.TRUST_PROXY || 1));
-app.use(helmet({ crossOriginEmbedderPolicy: false, contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://accounts.google.com', 'https://telegram.org'], frameSrc: ['https://accounts.google.com','https://oauth.telegram.org'], connectSrc: ["'self'",'https://accounts.google.com'], imgSrc: ["'self'",'data:','https:'], styleSrc: ["'self'","'unsafe-inline'",'https://accounts.google.com'] } } }));
+app.use(helmet({ crossOriginEmbedderPolicy: false, contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://accounts.google.com', 'https://telegram.org'], frameSrc: ['https://accounts.google.com','https://oauth.telegram.org'], connectSrc: ["'self'",'https://accounts.google.com'], mediaSrc: ["'self'",'https:'], imgSrc: ["'self'",'data:','https:'], styleSrc: ["'self'","'unsafe-inline'",'https://accounts.google.com'] } } }));
 app.use(cors({ origin: ORIGIN, credentials: true, methods: ['GET','POST','PUT','DELETE','OPTIONS'], allowedHeaders: ['Content-Type'] }));
 app.use(express.json({ limit: '2mb', type: 'application/json' })); app.use(cookieParser());
 const authLimiter=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:'draft-8',legacyHeaders:false,message:{error:'Kirish urinishlari ko‘payib ketdi. Biroz kutib qayta urinib ko‘ring.'}});
