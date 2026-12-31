@@ -70,5 +70,18 @@
     parsed._aiProvider = result.provider;
     return parsed;
   }
-  window.LinguaAI = { hasKeys: hasKeys, chat: chat, generateLesson: generateLesson };
+  async function testProviders() {
+    var c = config(), results = [];
+    for (var p of ["gemini", "groq"]) {
+      if (!(p === "gemini" ? c.geminiKey : c.groqKey)) continue;
+      try {
+        var reply = await ask(p, [{ role: "user", content: "Reply with exactly OK" }], false);
+        results.push({ provider: p, ok: !!reply });
+      } catch (e) {
+        results.push({ provider: p, ok: false, error: e.message });
+      }
+    }
+    return results;
+  }
+  window.LinguaAI = { hasKeys: hasKeys, chat: chat, generateLesson: generateLesson, testProviders: testProviders };
 })();
