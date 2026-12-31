@@ -93,6 +93,49 @@ app.get('/api/dictionary/:word',dictionaryLimiter,auth,async(req,res)=>{
     res.status(502).json({error:'Lug‘at xizmatiga ulanib bo‘lmadi.'});
   }
 });
+const mediaLimiter=rateLimit({windowMs:60*1000,limit:20,standardHeaders:'draft-8',legacyHeaders:false,message:{error:'Media qidiruvi limiti tugadi. Birozdan keyin qayta urinib ko‘ring.'}});
+function mediaQuery(value){const q=String(value||'').trim().replace(/\\s+/g,' ');return q.length>=2&&q.length<=100?q:null;}
+app.get('/api/media/youtube',mediaLimiter,auth,async(req,res)=>{
+  const q=mediaQuery(req.query.q);
+  if(!q)return res.status(400).json({error:'Kamida 2 ta belgi bilan mavzu kiriting.'});
+  if(!process.env.YOUTUBE_API_KEY)return res.status(503).json({error:'YouTube qidiruvi hali yoqilmagan. Vercel’da YOUTUBE_API_KEY sozlang.'});
+  try{
+    const url=new URL('https://www.googleapis.com/youtube/v3/search');
+    url.search=new URLSearchParams({part:'snippet',q:q+' English lesson',type:'video',maxResults:'8',relevanceLanguage:'en',safeSearch:'strict',videoEmbeddable:'true'}).toString();
+    const upstream=await fetch(url,{headers:{'x-goog-api-key':process.env.YOUTUBE_API_KEY},signal:AbortSignal.timeout(9000)});
+    const data=await upstream.json().catch(()=>null);
+    if(!upstream.ok)return res.status(502).json({error:'YouTube qidiruvi hozir javob bermayapti.'});
+    const items=(data?.items||[]).map(x=>({id:String(x.id?.videoId||''),title:String(x.snippet?.title||'').slice(0,180),description:String(x.snippet?.description||'').slice(0,400),channel:String(x.snippet?.channelTitle||'').slice(0,100),thumbnail:String(x.snippet?.thumbnails?.medium?.url||x.snippet?.thumbnails?.default?.url||''),url:'https://www.youtube.com/watch?v='+encodeURIComponent(String(x.id?.videoId||''))})).filter(x=>x.id);
+    res.set('Cache-Control','private, max-age=300').json({items});
+  }catch(e){res.status(e.name==='TimeoutError'?504:502).json({error:'YouTube qidiruvi vaqtincha ishlamayapti.'});}
+});
+let spotifyTokenCache={value:'',expiresAt:0};
+async function spotifyToken(){
+  if(spotifyTokenCache.value&&spotifyTokenCache.expiresAt>Date.now()+30000)return spotifyTokenCache.value;
+  const id=process.env.SPOTIFY_CLIENT_ID,secret=process.env.SPOTIFY_CLIENT_SECRET;
+  if(!id||!secret)return null;
+  const basic=Buffer.from(id+':'+secret).toString('base64');
+  const response=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{authorization:'Basic '+basic,'content-type':'application/x-www-form-urlencoded'},body:'grant_type=client_credentials',signal:AbortSignal.timeout(8000)});
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||!data?.access_token)throw Error('Spotify token unavailable');
+  spotifyTokenCache={value:data.access_token,expiresAt:Date.now()+Number(data.expires_in||3600)*1000};
+  return spotifyTokenCache.value;
+}
+app.get('/api/media/music',mediaLimiter,auth,async(req,res)=>{
+  const q=mediaQuery(req.query.q);
+  if(!q)return res.status(400).json({error:'Kamida 2 ta belgi bilan qo‘shiq mavzusi kiriting.'});
+  if(!process.env.SPOTIFY_CLIENT_ID||!process.env.SPOTIFY_CLIENT_SECRET)return res.status(503).json({error:'Musiqa qidiruvi hali yoqilmagan. Vercel’da Spotify Client ID va Secret sozlang.'});
+  try{
+    const token=await spotifyToken();
+    const url=new URL('https://api.spotify.com/v1/search');
+    url.search=new URLSearchParams({q:q,type:'track',limit:'8',market:'US'}).toString();
+    const upstream=await fetch(url,{headers:{authorization:'Bearer '+token},signal:AbortSignal.timeout(9000)});
+    const data=await upstream.json().catch(()=>null);
+    if(!upstream.ok)return res.status(502).json({error:'Spotify qidiruvi hozir javob bermayapti.'});
+    const items=(data?.tracks?.items||[]).map(x=>({id:String(x.id||''),title:String(x.name||'').slice(0,180),artists:(x.artists||[]).map(a=>String(a.name||'').slice(0,80)).join(', '),album:String(x.album?.name||'').slice(0,120),image:String(x.album?.images?.[1]?.url||x.album?.images?.[0]?.url||''),url:String(x.external_urls?.spotify||'')})).filter(x=>x.url);
+    res.set('Cache-Control','private, max-age=300').json({items});
+  }catch(e){res.status(e.name==='TimeoutError'?504:502).json({error:'Spotify qidiruvi vaqtincha ishlamayapti.'});}
+});
 app.get('/api/curriculum',(req,res)=>res.json({chapters:require('./curriculum.json')}));
 app.get('/api/config',(req,res)=>res.json({googleClientId:process.env.GOOGLE_CLIENT_ID,telegramBotName:process.env.TELEGRAM_BOT_NAME||''}));
 app.get('/api/health',async(req,res)=>{try{await pool.query('SELECT 1');res.json({ok:true});}catch{res.status(503).json({ok:false,error:'Xizmat vaqtincha ishlamayapti.'});}});
