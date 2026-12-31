@@ -443,3 +443,23 @@ p { margin: 6px 0; }
 
 
 .install-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:12px;font-weight:750;white-space:nowrap}.install-btn[hidden]{display:none!important}@media(max-width:380px){.install-btn{font-size:10px;padding:0 8px}}
+
+/* ---------- Lug‘at oynasi ---------- */
+.vocab-search { display:flex; gap:8px; margin:16px 0 8px; }
+.vocab-search input { flex:1; min-width:0; }
+.vocab-search .btn-primary { width:auto; min-width:104px; min-height:48px; }
+.vocab-status { min-height:24px; font-size:13px; }
+.vocab-card { margin-top:12px; }
+.vocab-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; }
+.vocab-heading h2 { margin:0; font-size:25px; }
+.vocab-phonetic { color:var(--hint); font-size:14px; }
+.vocab-audio { margin-top:12px; }
+.vocab-meaning { border-top:1px solid var(--line); margin-top:16px; padding-top:4px; }
+.vocab-meaning h3 { color:var(--green); text-transform:capitalize; }
+.vocab-definition { padding:8px 0; border-bottom:1px solid var(--line); }
+.vocab-definition p { overflow-wrap:anywhere; }
+.vocab-example { font-style:italic; }
+.vocab-save { margin-top:16px; }
+.vocab-saved-list { display:flex; flex-wrap:wrap; gap:8px; }
+.vocab-saved-word { min-height:44px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--text); font-weight:650; }
+@media(max-width:360px){.vocab-search{flex-direction:column}.vocab-search .btn-primary{width:100%}}
