@@ -57,6 +57,42 @@ async function resolveUser(provider,subject,email,name,linkUserId){const c=await
  user=existing;if(!user){const r=await c.query('INSERT INTO users(display_name) VALUES($1) RETURNING id,display_name',[name]);user=r.rows[0];}await c.query('INSERT INTO identities(provider,subject,user_id,email) VALUES($1,$2,$3,$4)',[provider,subject,user.id,email]);}
  if(!user.display_name&&name){await c.query('UPDATE users SET display_name=$1 WHERE id=$2',[name,user.id]);user.display_name=name;}await c.query('INSERT INTO progress(user_id) VALUES($1) ON CONFLICT DO NOTHING',[user.id]);await c.query('COMMIT');return user;}catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}}
 function who(name,username){return String(name||username||'LinguaBook o‘quvchisi').replace(/[<>\u0000-\u001f]/g,'').slice(0,120);}
+const dictionaryCache = new Map();
+const dictionaryLimiter = rateLimit({windowMs:60*1000,limit:30,standardHeaders:'draft-8',legacyHeaders:false,message:{error:'Lug‘at qidiruvi limiti tugadi. Bir daqiqadan keyin qayta urinib ko‘ring.'}});
+app.get('/api/dictionary/:word',dictionaryLimiter,auth,async(req,res)=>{
+  const word=String(req.params.word||'').trim().toLowerCase();
+  if(!/^[a-z][a-z'-]{0,58}[a-z]$/.test(word)&&!/^[a-z]$/.test(word))return res.status(400).json({error:'Bitta inglizcha so‘z kiriting.'});
+  const cached=dictionaryCache.get(word);
+  if(cached&&cached.expiresAt>Date.now())return res.json(cached.data);
+  try{
+    const upstream=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(word),{headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
+    if(upstream.status===404)return res.status(404).json({error:'Bu so‘z lug‘atdan topilmadi. Imlo tekshirib ko‘ring.'});
+    if(!upstream.ok)return res.status(502).json({error:'Lug‘at manbasi vaqtincha javob bermayapti.'});
+    const entries=await upstream.json();
+    const entry=Array.isArray(entries)?entries[0]:null;
+    if(!entry)return res.status(404).json({error:'Bu so‘z uchun ma’no topilmadi.'});
+    const data={
+      word:String(entry.word||word).slice(0,60),
+      phonetic:String(entry.phonetic||'').slice(0,80),
+      phonetics:(Array.isArray(entry.phonetics)?entry.phonetics:[]).slice(0,8).map(p=>({text:String(p.text||'').slice(0,80),audio:String(p.audio||'')})).filter(p=>p.audio.startsWith('https://')),
+      meanings:(Array.isArray(entry.meanings)?entry.meanings:[]).slice(0,8).map(m=>({
+        partOfSpeech:String(m.partOfSpeech||'').slice(0,40),
+        definitions:(Array.isArray(m.definitions)?m.definitions:[]).slice(0,4).map(d=>({
+          definition:String(d.definition||'').slice(0,500),
+          example:String(d.example||'').slice(0,300),
+          synonyms:(Array.isArray(d.synonyms)?d.synonyms:[]).slice(0,8).map(x=>String(x).slice(0,60)),
+          antonyms:(Array.isArray(d.antonyms)?d.antonyms:[]).slice(0,8).map(x=>String(x).slice(0,60))
+        }))
+      })).filter(m=>m.definitions.length)
+    };
+    dictionaryCache.set(word,{data,expiresAt:Date.now()+6*60*60*1000});
+    if(dictionaryCache.size>300)dictionaryCache.delete(dictionaryCache.keys().next().value);
+    res.set('Cache-Control','private, max-age=300').json(data);
+  }catch(e){
+    if(e.name==='TimeoutError')return res.status(504).json({error:'Lug‘at qidiruvi vaqti tugadi. Qayta urinib ko‘ring.'});
+    res.status(502).json({error:'Lug‘at xizmatiga ulanib bo‘lmadi.'});
+  }
+});
 app.get('/api/curriculum',(req,res)=>res.json({chapters:require('./curriculum.json')}));
 app.get('/api/config',(req,res)=>res.json({googleClientId:process.env.GOOGLE_CLIENT_ID,telegramBotName:process.env.TELEGRAM_BOT_NAME||''}));
 app.get('/api/health',async(req,res)=>{try{await pool.query('SELECT 1');res.json({ok:true});}catch{res.status(503).json({ok:false,error:'Xizmat vaqtincha ishlamayapti.'});}});
