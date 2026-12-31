@@ -1,3 +1,5 @@
+> GitHub versiyalari: [V1 lug‘at](https://github.com/MUHAMMADSHER123/linguabook/tree/v1-dictionary) · [V2 media](https://github.com/MUHAMMADSHER123/linguabook/tree/v2-media-learning) · [V3 smart review](https://github.com/MUHAMMADSHER123/linguabook/tree/v3-smart-review). To‘liq ro‘yxat: [VERSIONS.md](VERSIONS.md).
+
 # LinguaBook A1–C2 — o‘rnatish qo‘llanmasi
 
 Loyihada uchta qism bor: `frontend/` PWA ilovasi, `gateway-node/` Node.js serveri, `ai-python/` FastAPI va Gemini xizmati. PostgreSQL foydalanuvchi profili va o‘quv jarayonini saqlaydi. Docker Compose uchala server qismini birgalikda ishga tushiradi.
