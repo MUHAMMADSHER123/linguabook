@@ -81,7 +81,7 @@ Pages deploy’i backend’ni o‘zi yaratmaydi. Database, Gemini kaliti, Google
 - Google ID token tasdiqlanadi. Telegram HMAC imzosi, auth_date va takroriy login tekshiriladi.
 - JWT HttpOnly, Secure, SameSite=Strict cookie'da saqlanadi, localStorage'da saqlanmaydi.
 - A1-C2 kurs, 12 savolli placement testi, profil va o'quv progressi PostgreSQL'da saqlanadi.
-- Lug‘at ekrani: autentifikatsiyalangan `/api/dictionary/:word` endpointi Free Dictionary API’dan inglizcha ta’rif, so‘z turkumi, talaffuz audiosi, sinonim va antonimlarni olib keladi; natijalar serverda 6 soat keshlanadi, qidiruv tezligi cheklanadi, saqlangan so‘zlar foydalanuvchi qurilmasi/Telegram CloudStorage’da saqlanadi.
+- Lug‘at ekrani: autentifikatsiyalangan `/api/dictionary/:word` endpointi Free Dictionary API’dan inglizcha ta’rif, so‘z turkumi, talaffuz audiosi, sinonim va antonimlarni olib keladi; natijalar serverda 6 soat keshlanadi, qidiruv tezligi cheklanadi, saqlangan so‘zlar foydalanuvchi qurilmasi/Telegram CloudStorage’da saqlanadi. Tugma orqali mavjud AI tutor API o‘zbekcha tarjima, CEFR taxmini va tanlangan kasbiy yo‘nalishga mos misol/collocation beradi (umumiy AI limitiga kiradi).
 - Foydalanuvchi AI tutor chatida ingliz tili bo‘yicha turli topshiriq beradi: qoida so‘rash, dars yaratish, tarjima, test, matn tuzatish yoki dialog mashqi. Javob A1–C2 darajasiga moslanadi.
 - Placement testi darajani aniqlaydi; bu AI dars yaratishdan alohida imkoniyat.
 - AI darsi va tutor chat faqat tizimga kirgan o‘quvchiga ochiq. Umumiy limit: bir soatda 10 ta, bir kunda 30 ta AI so‘rovi.
