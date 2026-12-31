@@ -160,18 +160,15 @@ window.LinguaTutor = (function () {
       mic.disabled = true;
       input.disabled = true;
       try {
-        var r = await fetch("/api/tutor", {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message: message,
-            level: (window.LinguaStore.state.profile || {}).level || "A1",
-            history: history
-          })
-        });
-        var data = await r.json().catch(function () { return {}; });
-        if (!r.ok) throw new Error(data.error || "So‘rov bajarilmadi.");
+        var level = (window.LinguaStore.state.profile || {}).level || "A1";
+        var data;
+        if (window.LinguaAI && window.LinguaAI.hasKeys()) {
+          data = await window.LinguaAI.chat(message, level, history);
+        } else {
+          var r = await fetch("/api/tutor", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: message, level: level, history: history }) });
+          data = await r.json().catch(function () { return {}; });
+          if (!r.ok) throw new Error(data.error || "So‘rov bajarilmadi.");
+        }
         var reply = typeof data.reply === "string" ? data.reply : "Javob matni kelmadi.";
         pending.textContent = reply;
         addSpeakButton(pending, reply);
