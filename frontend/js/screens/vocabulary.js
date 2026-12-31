@@ -34,6 +34,10 @@ window.LinguaVocabulary = (function () {
     wrap.appendChild(result);
     var savedSection = el("section", "vocab-saved");
     savedSection.appendChild(el("h2", "", "Saqlangan so‘zlar"));
+    var reviewButton = el("button", "btn-ghost vocab-review", "⟳ So‘zlarni takrorlash");
+    reviewButton.type = "button";
+    reviewButton.addEventListener("click", function () { window.LinguaReview.open(root); });
+    savedSection.appendChild(reviewButton);
     var savedList = el("div", "vocab-saved-list");
     savedSection.appendChild(savedList);
     wrap.appendChild(savedSection);
@@ -117,7 +121,7 @@ window.LinguaVocabulary = (function () {
           save.addEventListener("click", function () {
             save.disabled = true;
             save.textContent = "Saqlandi ✓";
-            saveWord(data.word || clean, "");
+            saveWord(data.word || clean, data.meanings && data.meanings[0] && data.meanings[0].definitions && data.meanings[0].definitions[0] ? data.meanings[0].definitions[0].definition : "");
           });
           card.appendChild(save);
           var aiButton = el("button", "btn-ghost vocab-ai", "O‘zbekcha tarjima va kasbiy misollar");
