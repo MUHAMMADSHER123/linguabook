@@ -55,10 +55,14 @@ window.LinguaVocabulary = (function () {
       S.getJSON("vocabulary", []).then(function (words) {
         var list = Array.isArray(words) ? words : [];
         var normalized = word.toLowerCase();
-        if (!list.some(function (x) { return x.word.toLowerCase() === normalized; })) {
+        var existing = list.filter(function (x) { return String(x.word || "").toLowerCase() === normalized; })[0];
+        if (existing) {
+          if (translation) existing.translation = translation;
+          existing.savedAt = Date.now();
+        } else {
           list.unshift({ word: word, translation: translation || "", savedAt: Date.now() });
-          return S.setJSON("vocabulary", list.slice(0, 80));
         }
+        return S.setJSON("vocabulary", list.slice(0, 80));
       }).then(loadSaved);
     }
     function lookup(word) {
