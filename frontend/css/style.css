@@ -110,7 +110,7 @@ p { margin: 6px 0; }
 .bottom-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
   max-width: 480px; margin: 0 auto;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 8px 12px calc(10px + var(--safe-bottom));
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: blur(16px);
