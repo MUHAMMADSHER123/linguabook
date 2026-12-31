@@ -463,3 +463,6 @@ p { margin: 6px 0; }
 .vocab-saved-list { display:flex; flex-wrap:wrap; gap:8px; }
 .vocab-saved-word { min-height:44px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--text); font-weight:650; }
 @media(max-width:360px){.vocab-search{flex-direction:column}.vocab-search .btn-primary{width:100%}}
+
+.vocab-ai { width:100%; margin-top:10px; }
+.vocab-ai-result { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; font-size:14px; margin-top:12px; }
