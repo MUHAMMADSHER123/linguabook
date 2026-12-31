@@ -113,3 +113,7 @@ Vercel frontend project Environment Variables:
 - `APP_ORIGIN`: foydalanuvchi ochadigan frontend origin’i; gateway’dagi `APP_ORIGIN` bilan mos bo‘lishi kerak.
 
 Bu frontend deploy’i o‘z-o‘zidan Node gateway, PostgreSQL yoki Python AI xizmatini yaratmaydi. Login, admin, AI tutor, dars yaratish, ovoz va progress ishlashi uchun backend xizmatlari va ularning server secrets alohida sozlangan bo‘lishi shart. Preview’da API_ORIGIN sozlanmagan bo‘lsa, API 503 qaytaradi; maxfiy kalitlarni frontend yoki GitHub’ga joylamang.
+
+## Admin panel AI kalitlari (Gemini + Groq)
+
+`/admin/` sahifasida admin tizimiga kirgach **AI API sozlamalari** bo‘limidan Gemini va Groq API kalitlarini kiritish mumkin. Asosiy provayder ishlamasa, ikkinchi sozlangan provayder avtomatik sinab ko‘riladi. Ushbu rejimda kalitlar serverga yuborilmaydi: ular faqat shu brauzer qurilmasidagi `localStorage` da saqlanadi va AI so‘rovlari to‘g‘ridan-to‘g‘ri provayder API’lariga yuboriladi. Bu qulay, ammo brauzerda saqlangan kalitlar shu qurilmadagi zararli kengaytma yoki XSS’dan to‘liq himoyalanmaydi. Ommaviy foydalanish uchun server tomondan maxfiy saqlash tavsiya etiladi. Kalitlarni hech qachon GitHub’ga commit qilmang.
