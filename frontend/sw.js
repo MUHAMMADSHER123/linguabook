@@ -1,5 +1,5 @@
 /* LinguaBook Mini — service worker: ilova qobig'ini keshlaydi, oflayn ochilishni ta'minlaydi. */
-const CACHE = "linguabook-mini-v13";
+const CACHE = "linguabook-mini-v17";
 const SHELL = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const SHELL = [
   "./js/data.js",
   "./js/store.js",
   "./js/telegram.js",
+  "./js/ai-providers.js",
   "./js/main.js",
   "./js/app.js",
   "./curriculum.json",
@@ -16,6 +17,9 @@ const SHELL = [
   "./js/screens/library.js",
   "./js/screens/settings.js",
   "./js/screens/tutor.js",
+  "./js/screens/vocabulary.js",
+  "./js/screens/media.js",
+  "./js/screens/review.js",
     "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png"

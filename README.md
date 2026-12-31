@@ -104,3 +104,17 @@ python -m py_compile ai-python/main.py
 ```
 
 Bu muhitda Docker yo‘q, shu sabab Compose servislarini ishga tushirib tekshira olmayman. Node.js sintaksisi va FastAPI health/auth/CEFR tekshiruvlarini bajaring; Google, Telegram va Gemini’ni o‘z kalitlaringiz bilan serverda sinang.
+
+## Vercel frontend (V3)
+
+Vercel frontend preview uchun Git repository root directory `frontend` bo‘lishi kerak. Build command talab qilinmaydi; statik fayllar to‘g‘ridan-to‘g‘ri chiqariladi. `frontend/api/[...path].js` Vercel serverless proxy bo‘lib, `/api/*` so‘rovlarini `API_ORIGIN` HTTPS gateway origin’iga uzatadi.
+
+Vercel frontend project Environment Variables:
+- `API_ORIGIN`: Node gateway’ning HTTPS origin’i (masalan, `https://linguabook-api.example.com`, oxirida `/api` bo‘lmasin).
+- `APP_ORIGIN`: foydalanuvchi ochadigan frontend origin’i; gateway’dagi `APP_ORIGIN` bilan mos bo‘lishi kerak.
+
+Bu frontend deploy’i o‘z-o‘zidan Node gateway, PostgreSQL yoki Python AI xizmatini yaratmaydi. Login, admin, AI tutor, dars yaratish, ovoz va progress ishlashi uchun backend xizmatlari va ularning server secrets alohida sozlangan bo‘lishi shart. Preview’da API_ORIGIN sozlanmagan bo‘lsa, API 503 qaytaradi; maxfiy kalitlarni frontend yoki GitHub’ga joylamang.
+
+## Admin panel AI kalitlari (Gemini + Groq)
+
+`/admin/` sahifasida admin tizimiga kirgach **AI API sozlamalari** bo‘limidan Gemini va Groq API kalitlarini kiritish mumkin. Asosiy provayder ishlamasa, ikkinchi sozlangan provayder avtomatik sinab ko‘riladi. Ushbu rejimda kalitlar serverga yuborilmaydi: ular faqat shu brauzer qurilmasidagi `localStorage` da saqlanadi va AI so‘rovlari to‘g‘ridan-to‘g‘ri provayder API’lariga yuboriladi. Bu qulay, ammo brauzerda saqlangan kalitlar shu qurilmadagi zararli kengaytma yoki XSS’dan to‘liq himoyalanmaydi. Ommaviy foydalanish uchun server tomondan maxfiy saqlash tavsiya etiladi. Kalitlarni hech qachon GitHub’ga commit qilmang.

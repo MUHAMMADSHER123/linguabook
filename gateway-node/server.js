@@ -22,7 +22,7 @@ const COOKIE = 'lb_session';
 const ADMIN_COOKIE = 'lb_admin';
 const MAX_AGE = 86400;
 app.disable('x-powered-by'); app.set('trust proxy', Number(process.env.TRUST_PROXY || 1));
-app.use(helmet({ crossOriginEmbedderPolicy: false, contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://accounts.google.com', 'https://telegram.org'], frameSrc: ['https://accounts.google.com','https://oauth.telegram.org'], connectSrc: ["'self'",'https://accounts.google.com'], imgSrc: ["'self'",'data:','https:'], styleSrc: ["'self'","'unsafe-inline'",'https://accounts.google.com'] } } }));
+app.use(helmet({ crossOriginEmbedderPolicy: false, contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://accounts.google.com', 'https://telegram.org'], frameSrc: ['https://accounts.google.com','https://oauth.telegram.org'], connectSrc: ["'self'",'https://accounts.google.com'], mediaSrc: ["'self'",'https:'], imgSrc: ["'self'",'data:','https:'], styleSrc: ["'self'","'unsafe-inline'",'https://accounts.google.com'] } } }));
 app.use(cors({ origin: ORIGIN, credentials: true, methods: ['GET','POST','PUT','DELETE','OPTIONS'], allowedHeaders: ['Content-Type'] }));
 app.use(express.json({ limit: '2mb', type: 'application/json' })); app.use(cookieParser());
 const authLimiter=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:'draft-8',legacyHeaders:false,message:{error:'Kirish urinishlari ko‘payib ketdi. Biroz kutib qayta urinib ko‘ring.'}});
@@ -57,6 +57,85 @@ async function resolveUser(provider,subject,email,name,linkUserId){const c=await
  user=existing;if(!user){const r=await c.query('INSERT INTO users(display_name) VALUES($1) RETURNING id,display_name',[name]);user=r.rows[0];}await c.query('INSERT INTO identities(provider,subject,user_id,email) VALUES($1,$2,$3,$4)',[provider,subject,user.id,email]);}
  if(!user.display_name&&name){await c.query('UPDATE users SET display_name=$1 WHERE id=$2',[name,user.id]);user.display_name=name;}await c.query('INSERT INTO progress(user_id) VALUES($1) ON CONFLICT DO NOTHING',[user.id]);await c.query('COMMIT');return user;}catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}}
 function who(name,username){return String(name||username||'LinguaBook o‘quvchisi').replace(/[<>\u0000-\u001f]/g,'').slice(0,120);}
+const dictionaryCache = new Map();
+const dictionaryLimiter = rateLimit({windowMs:60*1000,limit:30,standardHeaders:'draft-8',legacyHeaders:false,message:{error:'Lug‘at qidiruvi limiti tugadi. Bir daqiqadan keyin qayta urinib ko‘ring.'}});
+app.get('/api/dictionary/:word',dictionaryLimiter,auth,async(req,res)=>{
+  const word=String(req.params.word||'').trim().toLowerCase();
+  if(!/^[a-z][a-z'-]{0,58}[a-z]$/.test(word)&&!/^[a-z]$/.test(word))return res.status(400).json({error:'Bitta inglizcha so‘z kiriting.'});
+  const cached=dictionaryCache.get(word);
+  if(cached&&cached.expiresAt>Date.now())return res.json(cached.data);
+  try{
+    const upstream=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(word),{headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
+    if(upstream.status===404)return res.status(404).json({error:'Bu so‘z lug‘atdan topilmadi. Imlo tekshirib ko‘ring.'});
+    if(!upstream.ok)return res.status(502).json({error:'Lug‘at manbasi vaqtincha javob bermayapti.'});
+    const entries=await upstream.json();
+    const entry=Array.isArray(entries)?entries[0]:null;
+    if(!entry)return res.status(404).json({error:'Bu so‘z uchun ma’no topilmadi.'});
+    const data={
+      word:String(entry.word||word).slice(0,60),
+      phonetic:String(entry.phonetic||'').slice(0,80),
+      phonetics:(Array.isArray(entry.phonetics)?entry.phonetics:[]).slice(0,8).map(p=>({text:String(p.text||'').slice(0,80),audio:String(p.audio||'')})).filter(p=>p.audio.startsWith('https://')),
+      meanings:(Array.isArray(entry.meanings)?entry.meanings:[]).slice(0,8).map(m=>({
+        partOfSpeech:String(m.partOfSpeech||'').slice(0,40),
+        definitions:(Array.isArray(m.definitions)?m.definitions:[]).slice(0,4).map(d=>({
+          definition:String(d.definition||'').slice(0,500),
+          example:String(d.example||'').slice(0,300),
+          synonyms:(Array.isArray(d.synonyms)?d.synonyms:[]).slice(0,8).map(x=>String(x).slice(0,60)),
+          antonyms:(Array.isArray(d.antonyms)?d.antonyms:[]).slice(0,8).map(x=>String(x).slice(0,60))
+        }))
+      })).filter(m=>m.definitions.length)
+    };
+    dictionaryCache.set(word,{data,expiresAt:Date.now()+6*60*60*1000});
+    if(dictionaryCache.size>300)dictionaryCache.delete(dictionaryCache.keys().next().value);
+    res.set('Cache-Control','private, max-age=300').json(data);
+  }catch(e){
+    if(e.name==='TimeoutError')return res.status(504).json({error:'Lug‘at qidiruvi vaqti tugadi. Qayta urinib ko‘ring.'});
+    res.status(502).json({error:'Lug‘at xizmatiga ulanib bo‘lmadi.'});
+  }
+});
+const mediaLimiter=rateLimit({windowMs:60*1000,limit:20,standardHeaders:'draft-8',legacyHeaders:false,message:{error:'Media qidiruvi limiti tugadi. Birozdan keyin qayta urinib ko‘ring.'}});
+function mediaQuery(value){const q=String(value||'').trim().replace(/\\s+/g,' ');return q.length>=2&&q.length<=100?q:null;}
+app.get('/api/media/youtube',mediaLimiter,auth,async(req,res)=>{
+  const q=mediaQuery(req.query.q);
+  if(!q)return res.status(400).json({error:'Kamida 2 ta belgi bilan mavzu kiriting.'});
+  if(!process.env.YOUTUBE_API_KEY)return res.status(503).json({error:'YouTube qidiruvi hali yoqilmagan. Vercel’da YOUTUBE_API_KEY sozlang.'});
+  try{
+    const url=new URL('https://www.googleapis.com/youtube/v3/search');
+    url.search=new URLSearchParams({part:'snippet',q:q+' English lesson',type:'video',maxResults:'8',relevanceLanguage:'en',safeSearch:'strict',videoEmbeddable:'true'}).toString();
+    const upstream=await fetch(url,{headers:{'x-goog-api-key':process.env.YOUTUBE_API_KEY},signal:AbortSignal.timeout(9000)});
+    const data=await upstream.json().catch(()=>null);
+    if(!upstream.ok)return res.status(502).json({error:'YouTube qidiruvi hozir javob bermayapti.'});
+    const items=(data?.items||[]).map(x=>({id:String(x.id?.videoId||''),title:String(x.snippet?.title||'').slice(0,180),description:String(x.snippet?.description||'').slice(0,400),channel:String(x.snippet?.channelTitle||'').slice(0,100),thumbnail:String(x.snippet?.thumbnails?.medium?.url||x.snippet?.thumbnails?.default?.url||''),url:'https://www.youtube.com/watch?v='+encodeURIComponent(String(x.id?.videoId||''))})).filter(x=>x.id);
+    res.set('Cache-Control','private, max-age=300').json({items});
+  }catch(e){res.status(e.name==='TimeoutError'?504:502).json({error:'YouTube qidiruvi vaqtincha ishlamayapti.'});}
+});
+let spotifyTokenCache={value:'',expiresAt:0};
+async function spotifyToken(){
+  if(spotifyTokenCache.value&&spotifyTokenCache.expiresAt>Date.now()+30000)return spotifyTokenCache.value;
+  const id=process.env.SPOTIFY_CLIENT_ID,secret=process.env.SPOTIFY_CLIENT_SECRET;
+  if(!id||!secret)return null;
+  const basic=Buffer.from(id+':'+secret).toString('base64');
+  const response=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{authorization:'Basic '+basic,'content-type':'application/x-www-form-urlencoded'},body:'grant_type=client_credentials',signal:AbortSignal.timeout(8000)});
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||!data?.access_token)throw Error('Spotify token unavailable');
+  spotifyTokenCache={value:data.access_token,expiresAt:Date.now()+Number(data.expires_in||3600)*1000};
+  return spotifyTokenCache.value;
+}
+app.get('/api/media/music',mediaLimiter,auth,async(req,res)=>{
+  const q=mediaQuery(req.query.q);
+  if(!q)return res.status(400).json({error:'Kamida 2 ta belgi bilan qo‘shiq mavzusi kiriting.'});
+  if(!process.env.SPOTIFY_CLIENT_ID||!process.env.SPOTIFY_CLIENT_SECRET)return res.status(503).json({error:'Musiqa qidiruvi hali yoqilmagan. Vercel’da Spotify Client ID va Secret sozlang.'});
+  try{
+    const token=await spotifyToken();
+    const url=new URL('https://api.spotify.com/v1/search');
+    url.search=new URLSearchParams({q:q,type:'track',limit:'8',market:'US'}).toString();
+    const upstream=await fetch(url,{headers:{authorization:'Bearer '+token},signal:AbortSignal.timeout(9000)});
+    const data=await upstream.json().catch(()=>null);
+    if(!upstream.ok)return res.status(502).json({error:'Spotify qidiruvi hozir javob bermayapti.'});
+    const items=(data?.tracks?.items||[]).map(x=>({id:String(x.id||''),title:String(x.name||'').slice(0,180),artists:(x.artists||[]).map(a=>String(a.name||'').slice(0,80)).join(', '),album:String(x.album?.name||'').slice(0,120),image:String(x.album?.images?.[1]?.url||x.album?.images?.[0]?.url||''),url:String(x.external_urls?.spotify||'')})).filter(x=>x.url);
+    res.set('Cache-Control','private, max-age=300').json({items});
+  }catch(e){res.status(e.name==='TimeoutError'?504:502).json({error:'Spotify qidiruvi vaqtincha ishlamayapti.'});}
+});
 app.get('/api/curriculum',(req,res)=>res.json({chapters:require('./curriculum.json')}));
 app.get('/api/config',(req,res)=>res.json({googleClientId:process.env.GOOGLE_CLIENT_ID,telegramBotName:process.env.TELEGRAM_BOT_NAME||''}));
 app.get('/api/health',async(req,res)=>{try{await pool.query('SELECT 1');res.json({ok:true});}catch{res.status(503).json({ok:false,error:'Xizmat vaqtincha ishlamayapti.'});}});
