@@ -382,8 +382,11 @@
     var cleanTitle = String(title || "").trim();
     if (!cleanTitle) return Promise.reject(new Error("Mavzu kiriting."));
 
-    // Himoyalangan gateway orqali Gemini yaratgan darsni olamiz; xatolar foydalanuvchiga ko‘rsatiladi.
-    return lessonFromServer(cleanTitle, level)
+    // Admin panelda kalitlar sozlangan bo‘lsa, Gemini/Groq to‘g‘ridan-to‘g‘ri ishlatiladi.
+    var lessonRequest = window.LinguaAI && window.LinguaAI.hasKeys()
+      ? window.LinguaAI.generateLesson(cleanTitle, level || "A1", (S.state.profile || {}).goal || "daily-life")
+      : lessonFromServer(cleanTitle, level);
+    return lessonRequest
       .then(function (raw) {
         var lesson = raw && raw.lesson_meta ? raw : normalizeLesson(raw, cleanTitle, level);
         if (!lesson.id) lesson.id = "lesson-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
