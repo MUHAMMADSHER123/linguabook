@@ -110,7 +110,7 @@ p { margin: 6px 0; }
 .bottom-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
   max-width: 480px; margin: 0 auto;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   padding: 8px 12px calc(10px + var(--safe-bottom));
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: blur(16px);
@@ -443,3 +443,44 @@ p { margin: 6px 0; }
 
 
 .install-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:12px;font-weight:750;white-space:nowrap}.install-btn[hidden]{display:none!important}@media(max-width:380px){.install-btn{font-size:10px;padding:0 8px}}
+
+/* ---------- Lug‘at oynasi ---------- */
+.vocab-search { display:flex; gap:8px; margin:16px 0 8px; }
+.vocab-search input { flex:1; min-width:0; }
+.vocab-search .btn-primary { width:auto; min-width:104px; min-height:48px; }
+.vocab-status { min-height:24px; font-size:13px; }
+.vocab-card { margin-top:12px; }
+.vocab-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; }
+.vocab-heading h2 { margin:0; font-size:25px; }
+.vocab-phonetic { color:var(--hint); font-size:14px; }
+.vocab-audio { margin-top:12px; }
+.vocab-meaning { border-top:1px solid var(--line); margin-top:16px; padding-top:4px; }
+.vocab-meaning h3 { color:var(--green); text-transform:capitalize; }
+.vocab-definition { padding:8px 0; border-bottom:1px solid var(--line); }
+.vocab-definition p { overflow-wrap:anywhere; }
+.vocab-example { font-style:italic; }
+.vocab-save { margin-top:16px; }
+.vocab-saved-list { display:flex; flex-wrap:wrap; gap:8px; }
+.vocab-saved-word { min-height:44px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--text); font-weight:650; }
+@media(max-width:360px){.vocab-search{flex-direction:column}.vocab-search .btn-primary{width:100%}}
+
+.vocab-ai { width:100%; margin-top:10px; }
+.vocab-ai-result { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; font-size:14px; margin-top:12px; }
+
+/* Media search */
+.media-tabs{display:flex;gap:8px;margin:16px 0}.media-tabs button{flex:1;min-height:44px}
+.media-search{display:flex;gap:8px}.media-search input{min-width:0;flex:1}.media-search button{min-width:92px}
+.media-results{display:grid;gap:12px;margin-top:16px}.media-item{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start;padding:12px}
+.media-item img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--surface)}
+.media-item h3{font-size:15px;margin:0 0 5px;line-height:1.35}.media-item p{font-size:12px;margin:4px 0;line-height:1.45}
+.media-item a{display:inline-flex;align-items:center;min-height:40px;color:var(--green);font-weight:700;text-decoration:none}
+.media-empty{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--hint)}
+@media(max-width:390px){.media-item{grid-template-columns:92px minmax(0,1fr);gap:9px;padding:9px}.media-item img{width:92px}.bottom-nav .nav-btn span{font-size:9px}}
+
+/* Smart vocabulary review */
+.vocab-review{width:100%;margin:10px 0}
+.review-card{margin:18px 0;padding:20px}
+.review-word{font-size:30px;margin:4px 0 20px;overflow-wrap:anywhere}
+.review-answer{white-space:pre-wrap;line-height:1.7;margin:14px 0;overflow-wrap:anywhere}
+.review-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.review-actions button{min-height:48px}
