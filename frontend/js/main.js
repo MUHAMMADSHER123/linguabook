@@ -82,6 +82,7 @@
     if (screen === "home") window.LinguaHome.render(root, app);
     else if (screen === "library") window.LinguaLibrary.render(root, app);
     else if (screen === "tutor") window.LinguaTutor.render(root, app);
+    else if (screen === "vocabulary") window.LinguaVocabulary.render(root, app);
     else if (screen === "settings") window.LinguaSettings.render(root, app);
     else if (screen === "onboarding") renderOnboarding();
     window.scrollTo(0, 0);
