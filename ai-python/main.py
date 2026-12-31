@@ -9,7 +9,7 @@ log=logging.getLogger('linguabook.ai')
 LEVELS=Literal['A1','A2','B1','B2','C1','C2']
 INTERNAL_SECRET=os.getenv('INTERNAL_SERVICE_SECRET','')
 GEMINI_API_KEY=os.getenv('GEMINI_API_KEY','')
-MODEL=os.getenv('GEMINI_MODEL','gemini-2.5-flash')
+MODEL=os.getenv('GEMINI_MODEL','gemini-3.5-flash-lite')
 
 class LessonRequest(BaseModel):
     model_config=ConfigDict(extra='forbid')
