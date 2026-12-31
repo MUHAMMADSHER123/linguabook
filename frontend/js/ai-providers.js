@@ -1,7 +1,7 @@
 "use strict";
 (function () {
   var STORE_KEY = "linguabook.ai.providers.v1";
-  var MODELS = { gemini: "gemini-2.5-flash", groq: "llama-3.3-70b-versatile" };
+  var MODELS = { gemini: "gemini-3.5-flash-lite", groq: "openai/gpt-oss-20b" };
   function config() {
     try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); }
     catch (_) { return {}; }
