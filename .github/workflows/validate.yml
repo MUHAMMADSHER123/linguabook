@@ -1,0 +1,33 @@
+name: LinguaBook validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "fix/**"]
+
+jobs:
+  syntax-and-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check JavaScript syntax
+        run: |
+          node --check gateway-node/server.js
+          node --check frontend/admin/admin.js
+          node --check frontend/js/ai-providers.js
+          node --check frontend/netlify/functions/api.mjs
+      - name: Check Python syntax
+        run: python -m compileall -q ai-python
+      - name: Validate JSON configuration
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('gateway-node/package.json','utf8')); JSON.parse(require('fs').readFileSync('frontend/curriculum.json','utf8'));"
+      - name: Ensure browser AI secrets are disabled
+        run: |
+          ! grep -Eq 'localStorage\\.setItem|geminiKey|groqKey|Authorization.*Bearer' frontend/js/ai-providers.js frontend/admin/admin.js frontend/admin/index.html
