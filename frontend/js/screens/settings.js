@@ -93,7 +93,7 @@ window.LinguaSettings = (function () {
     }
     profileForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var displayName = profileName.value.trim().replace(/\\s+/g, ' ');
+      var displayName = profileName.value.trim().replace(/\s+/g, ' ');
       if (displayName.length < 2 || displayName.length > 80) { profileFeedback.textContent = 'Ism 2–80 belgi bo‘lishi kerak.'; return; }
       var save = profileForm.querySelector('button[type="submit"]');
       save.disabled = true; profileFeedback.textContent = 'Saqlanmoqda…';
