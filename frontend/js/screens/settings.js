@@ -68,20 +68,49 @@ window.LinguaSettings = (function () {
 
     // Profil / maqsad / daraja
     var profile = S.state.profile || {};
-    var profCard = el('<section class="card"><h2>Profilingiz</h2><p class="prof-line"></p><button type="button" class="btn-ghost prof-btn" style="margin-top:10px">Maqsad va darajani o‘zgartirish</button></section>');
+    var profCard = el('<section class="card"><h2>Shaxsiy profilingiz</h2><p class="muted profile-loading">Profil ma’lumotlari yuklanmoqda…</p><form class="profile-edit-form" hidden><label class="field-label" for="lb-profile-name">Ismingiz</label><input id="lb-profile-name" name="displayName" type="text" maxlength="80" autocomplete="name" required style="width:100%;margin:8px 0 12px"><div class="profile-identities muted" style="font-size:13px;margin:8px 0 14px"></div><button type="submit" class="btn-primary">Profilni saqlash</button><p class="profile-feedback" role="status"></p></form><div class="profile-learning muted" style="margin-top:14px"></div></section>');
+    var profileForm = profCard.querySelector('.profile-edit-form');
+    var profileName = profCard.querySelector('#lb-profile-name');
+    var profileFeedback = profCard.querySelector('.profile-feedback');
+    var profileLoading = profCard.querySelector('.profile-loading');
+    var profileIdentities = profCard.querySelector('.profile-identities');
+    var profileLearning = profCard.querySelector('.profile-learning');
     var goalName = "";
     D.goals.forEach(function (g) { if (g.id === profile.goal) goalName = g.name; });
-    profCard.querySelector(".prof-line").textContent =
-      "Maqsad: " + (goalName || "tanlanmagan") + " · Daraja: " + (profile.level || "A1") +
-      (profile.placementCompletedAt ? " · Test: " + (profile.placementScore != null ? profile.placementScore + "/12" : "bajarilgan") : " · Test hali bajarilmagan");
-    profCard.querySelector(".prof-btn").addEventListener("click", function () {
-      if (window.confirm("Profilni qayta sozlash uchun maqsad va test ekraniga qaytasizmi? Saqlangan darslaringiz qoladi.")) {
-        S.saveProfile({}).then(function () { app.render("onboarding"); });
-      }
+    profileLearning.textContent = "O‘quv maqsadi: " + (goalName || "tanlanmagan") + " · CEFR darajasi: " + (profile.level || "A1") +
+      (profile.placementCompletedAt ? " · Boshlang‘ich test: " + (profile.placementScore != null ? profile.placementScore + "/12" : "bajarilgan") : " · Boshlang‘ich test hali bajarilmagan");
+    function loadAccount() {
+      fetch('/api/me/account', { credentials: 'same-origin' }).then(function (res) {
+        return res.json().then(function (data) { if (!res.ok) throw new Error(data.error || 'Profil yuklanmadi.'); return data; });
+      }).then(function (data) {
+        profileName.value = data.user.displayName || '';
+        profileIdentities.textContent = (data.user.identities || []).map(function (identity) {
+          return identity.provider + (identity.email ? ': ' + identity.email : '');
+        }).join(' · ') || 'Hozircha tashqi akkaunt bog‘lanmagan.';
+        profileLoading.hidden = true;
+        profileForm.hidden = false;
+      }).catch(function (err) { profileLoading.textContent = err.message || 'Profil ma’lumotlarini yuklab bo‘lmadi.'; });
+    }
+    profileForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var displayName = profileName.value.trim().replace(/\\s+/g, ' ');
+      if (displayName.length < 2 || displayName.length > 80) { profileFeedback.textContent = 'Ism 2–80 belgi bo‘lishi kerak.'; return; }
+      var save = profileForm.querySelector('button[type="submit"]');
+      save.disabled = true; profileFeedback.textContent = 'Saqlanmoqda…';
+      fetch('/api/me/account', { method: 'PATCH', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ displayName: displayName }) })
+        .then(function (res) { return res.json().then(function (data) { if (!res.ok) throw new Error(data.error || 'Saqlash amalga oshmadi.'); return data; }); })
+        .then(function (data) {
+          profileName.value = data.user.displayName;
+          profileFeedback.textContent = 'Profil nomi saqlandi.';
+          var subtitle = document.getElementById('topbar-subtitle');
+          if (subtitle) subtitle.textContent = 'Xush kelibsiz, ' + data.user.displayName;
+        }).catch(function (err) { profileFeedback.textContent = err.message || 'Saqlashda xatolik.'; })
+        .finally(function () { save.disabled = false; });
     });
+    loadAccount();
     wrap.appendChild(profCard);
 
-    var account = el('<section class="card"><h2>Hisob va qurilmalararo progress</h2><p class="muted">Kirish sessiyasi: HttpOnly cookie. O‘rganish natijalari hisobingizga sinxronlanadi.</p><div class="account-actions"><button type="button" class="btn-ghost link-google">Google akkauntni shu profilga bog‘lash</button><div class="google-link-slot"></div><button type="button" class="btn-ghost link-telegram">Telegram akkauntni shu profilga bog‘lash</button><div class="telegram-link-slot"></div><button type="button" class="btn-ghost logout-btn">Hisobdan chiqish</button><p class="link-feedback" role="status"></p></div></section>');
+    var account = el('<section class="card"><h2>Hisob va qurilmalararo progress</h2><p class="muted">Kirish sessiyasi HttpOnly cookie bilan himoyalangan. O‘quv progressi hisobingizga sinxronlanadi.</p><div class="account-actions"><button type="button" class="btn-ghost link-google">Google akkauntni shu profilga bog‘lash</button><div class="google-link-slot"></div><button type="button" class="btn-ghost link-telegram">Telegram akkauntni shu profilga bog‘lash</button><div class="telegram-link-slot"></div><button type="button" class="btn-ghost logout-btn">Hisobdan chiqish</button><p class="link-feedback" role="status"></p></div></section>');
     var feedback = account.querySelector('.link-feedback');
     account.querySelector('.link-google').addEventListener('click', function () {
       if (!window.LinguaAuth || !window.LinguaAuth.linkGoogle) { feedback.textContent = 'Kirish xizmati tayyor emas.'; return; }
