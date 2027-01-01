@@ -37,7 +37,7 @@ jobs:
         run: |
           cat > capacitor.config.json <<'EOF'
           {
-            "appId": "uz.muhammadshер.linguabook",
+            "appId": "uz.muhammadsher.linguabook",
             "appName": "LinguaBook",
             "webDir": "frontend",
             "server": {
