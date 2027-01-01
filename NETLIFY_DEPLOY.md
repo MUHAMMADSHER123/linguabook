@@ -54,6 +54,10 @@ Optional:
 - `INTERNAL_SERVICE_SECRET` — exactly the same value as the gateway
 - `LOG_LEVEL=INFO`
 
+### AI key security
+
+The admin panel never accepts or stores provider API keys in the browser. Set `GEMINI_API_KEY` only on the Python AI service and keep `INTERNAL_SERVICE_SECRET` on both backend services. The admin panel checks only whether the AI service is configured; it never reads or returns secret values. Older browser-stored AI settings are removed when the updated frontend loads. If a key was previously entered into the old browser form, rotate it in the provider console before relying on the new setup.
+
 ### Admin password hash
 
 From the repository root, generate a salted hash locally. Do not share or commit the plain password:
