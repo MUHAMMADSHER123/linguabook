@@ -30,4 +30,4 @@ jobs:
           node -e "JSON.parse(require('fs').readFileSync('gateway-node/package.json','utf8')); JSON.parse(require('fs').readFileSync('frontend/curriculum.json','utf8'));"
       - name: Ensure browser AI secrets are disabled
         run: |
-          ! grep -Eq 'localStorage\\.setItem|geminiKey|groqKey|Authorization.*Bearer' frontend/js/ai-providers.js frontend/admin/admin.js frontend/admin/index.html
+          ! grep -Eq 'localStorage.setItem|geminiKey|groqKey|Authorization.*Bearer' frontend/js/ai-providers.js frontend/admin/admin.js frontend/admin/index.html
