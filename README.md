@@ -19,8 +19,7 @@ Talablar: Docker Engine va Docker Compose v2.
 cp .env.example .env
 ```
 
-2. `.env` ichidagi majburiy qiymatlarni to‘ldiring: `DATABASE_URL`, `JWT_SECRET`, `INTERNAL_SERVICE_SECRET`, `GEMINI_API_KEY`, `APP_ORIGIN`, Google va Telegram sozlamalari, hamda `ADMIN_PASSWORD_HASH`. Maxfiy qiymatlarni kodga yoki repozitoriyga yozmang.
-
+2. `.env` ichidagi majburiy qiymatlarni to‘ldiring. Maxfiy qiymatlarni kodga yoki repozitoriyga yozmang.
 3. Servislarni ishga tushiring:
 
 ```sh
@@ -31,11 +30,12 @@ curl http://localhost:3000/api/health
 
 4. Ilovani brauzerda oching: `http://localhost:3000`. Admin sahifasi: `/admin/`.
 
-## Tekshirish
+## Deploy va integratsiyalar
 
-```sh
-node --check gateway-node/server.js
-python -m compileall -q ai-python
-``
+- [Netlify frontend va backend joylash bo‘yicha qo‘llanma](NETLIFY_DEPLOY.md)
+- [YouTube va Spotify media sozlamalari](MEDIA_SETUP.md)
+- [LinguaBook versiyalari va mavjud modullar](VERSIONS.md)
 
-Tashqi login va AI imkoniyatlari ishlashi uchun tegishli hisoblar va server muhit o‘zgaruvchilari sozlangan bo‘lishi kerak.
+AI kalitlari frontend yoki brauzer xotirasida saqlanmaydi. Gemini kaliti faqat Python AI serverining `GEMINI_API_KEY` muhit sozlamasida turadi. Admin panel AI serverining holatini tekshiradi, maxfiy kalitni ko‘rsatmaydi.
+
+Tashqi login va AI imkoniyatlari ishlashi uchun tegishli hisoblar va server muhit o‘zgaruvchilari sozlangan bo‘lishi kerak. Deploy’dan keyin `/api/health`, login, tutor, dars yaratish, lug‘at, progress va `/admin/` ni tekshiring.
